@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ralfcam.github.io/realized-press-site/sitemap.xml

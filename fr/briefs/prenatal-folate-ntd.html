@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acide folique périconceptionnel et anomalies de fermeture du tube neural | L&#x27;Atlas de la parentalité — Realized Press</title>
+    <meta name="description" content="Les essais randomisés et les revues systématiques démontrent que l&#x27;acide folique périconceptionnel réduit fortement le risque d&#x27;anomalies de fermeture du tube neural ; cet effet ne se généralise ni à l&#x27;ensemble des malformations ni à l&#x27;intelligence.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Aller au contenu de la fiche</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Retour au portail Realized Press</a><a href="index.html" class="nav-back">← Retour aux fiches de preuves</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Fiche publique de preuves · L&#x27;Atlas de la parentalité</div>
+            <h1 id="main-heading" tabindex="-1">Acide folique périconceptionnel et anomalies de fermeture du tube neural</h1>
+            <p class="description">Les essais randomisés et les revues systématiques démontrent que l&#x27;acide folique périconceptionnel réduit fortement le risque d&#x27;anomalies de fermeture du tube neural ; cet effet ne se généralise ni à l&#x27;ensemble des malformations ni à l&#x27;intelligence.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Synthèse vérifiée</span>
+                <span class="badge badge-grade">Certitude: Élevée (fait ciblé) / Faible (transfert)</span>
+                <span class="badge badge-domain">Grossesse</span><span class="badge badge-domain">Nutrition</span>
+                <a href="prenatal-folate-ntd.pdf" class="download-pill" download aria-label="Télécharger le PDF (2 pages) — Acide folique périconceptionnel et anomalies de fermeture du tube neural">Télécharger le PDF (2 pages)</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Repères quantitatifs</h2>
+            <ul class="anchors-list"><li>Wald et al. / MRC Vitamin Study (1991, Lancet ; N = 1 817 randomisées, 1 195 grossesses abouties) : 4 mg/jour d&#x27;acide folique ont réduit la récidive d&#x27;ATN de 72 % (RR 0,28, IC 95 % 0,12–0,71 ; de 3,5 % à 1,0 %, réduction absolue du risque de 2,5 points de pourcentage)</li><li>Berry et al. (1999, NEJM ; N = 247 831 grossesses) : 400 µg/jour d&#x27;acide folique seul ont réduit les premiers cas d&#x27;ATN de 79 % en Chine du Nord à forte prévalence initiale (de 4,8 à 1,0 pour 1 000 ; 85 % en cas d&#x27;observance &gt; 80 %) et de 41 % en Chine du Sud (de 1,0 à 0,6 pour 1 000)</li><li>Czeizel &amp; Dudás (1992, NEJM ; N = 4 156 issues de grossesse connues) : un complément multivitaminique périconceptionnel contenant 800 µg d&#x27;acide folique a donné 0/2 104 contre 6/2 052 premiers cas d&#x27;ATN (P = 0,029)</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>Ce que nous savons (conclusion la plus rigoureuse)</h2>
+            <p>La prise quotidienne d&#x27;acide folique en période périconceptionnelle réduit le risque d&#x27;anomalies de fermeture du tube neural (ATN) par rapport à l&#x27;absence de supplémentation, mais la dose clinique diffère nettement selon le risque de base. En <strong>prévention de la récidive à haut risque</strong> (antécédent de grossesse atteinte d&#x27;ATN), <strong>4 mg/jour</strong> ont ramené le taux d&#x27;ATN de <strong>3,5 % à 1,0 %</strong> (<strong>réduction relative de 72 %</strong> ; RR 0,28, IC 95 % 0,12–0,71 ; réduction absolue du risque de 2,5 points de pourcentage). Pour la <strong>prévention d&#x27;un premier cas en population générale</strong>, la protection repose sur <strong>400–800 µg/jour</strong> : un complément multivitaminique contenant <strong>800 µg</strong> d&#x27;acide folique a éliminé les ATN dans un essai contrôlé randomisé hongrois (<code>0/2 104</code> contre <code>6/2 052</code>), et <strong>400 µg/jour</strong> d&#x27;acide folique seul ont réduit les premiers cas d&#x27;ATN de <strong>79 %</strong> en Chine du Nord (zone à forte prévalence initiale) et de <strong>41 %</strong> en Chine du Sud (zone à faible prévalence initiale). La synthèse Cochrane rapporte un <strong>RR 0,31</strong> (IC 95 % 0,17–0,58 ; le tableau de synthèse recense <strong>6 708</strong> grossesses dans 5 essais). Il s&#x27;agit d&#x27;un résultat structurel de fermeture embryonnaire survenant dans les ~28 premiers jours suivant la conception, et non d&#x27;une promesse générale d&#x27;intelligence ou de « développement optimal ».</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Notre degré de certitude</h2>
+            <p><strong>Niveau de certitude :</strong> Élevé pour la prévention des ATN par l&#x27;acide folique périconceptionnel (400–800 µg/jour en prévention d&#x27;un premier cas ; 4–5 mg/jour sous suivi médical pour les grossesses à haut risque défini). <strong>Faible</strong> pour d&#x27;autres anomalies congénitales (revue Cochrane : fentes labio-palatines et cardiopathies congénitales, niveau de preuve faible, intervalles de confiance incluant 1) et pour la cognition ultérieure.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Preuves et évaluation causale</h2>
+            <p>- <strong>Essai randomisé de récidive — Wald et al. / MRC Vitamin Study Research Group (1991, <em>Lancet</em>, N = 1 817 randomisées ; 1 195 grossesses abouties) :</strong> a établi la prévention de la <em>récidive</em> d&#x27;ATN avec <strong>4 mg/jour</strong> d&#x27;acide folique (<strong>RR 0,28</strong>, IC 95 % 0,12–0,71 ; baisse du risque de 3,5 % à 1,0 %, soit une réduction absolue de 2,5 points de pourcentage).
+- <strong>Essai randomisé de premier cas — Czeizel &amp; Dudás (1992, <em>NEJM</em>, N = 4 156 issues connues sur 4 753 grossesses confirmées) :</strong> a évalué un complément multivitaminique périconceptionnel contenant <strong>800 µg</strong> d&#x27;acide folique face à des oligo-éléments chez des femmes sans antécédent d&#x27;ATN (<code>0/2 104</code> contre <code>6/2 052</code> ATN, <code>P = 0,029</code>). Comme l&#x27;intervention associait l&#x27;acide folique à d&#x27;autres micronutriments, l&#x27;isolement de l&#x27;effet du nutriment unique a dû attendre l&#x27;intervention communautaire menée en Chine.
+- <strong>Intervention de cohorte en nutriment unique pour un premier cas — Berry et al. (1999, <em>NEJM</em>, projet collaboratif Chine–États-Unis, N = 247 831 grossesses) :</strong> a évalué <strong>400 µg/jour</strong> d&#x27;acide folique <strong>seul</strong>, sans autres vitamines. La prise périconceptionnelle a abaissé les ATN de <strong>79 %</strong> en Chine du Nord (31 960 grossesses ; de 4,8 à 1,0 pour 1 000 ; <strong>85 %</strong> chez les femmes ayant une observance &gt; 80 %) et de <strong>41 %</strong> en Chine du Sud (215 871 grossesses ; de 1,0 à 0,6 pour 1 000 ; <strong>40 %</strong> en cas d&#x27;observance &gt; 80 %).
+- <strong>Méta-analyse Cochrane — De-Regil et al. (2015, CD007950) :</strong> le tableau de synthèse rapporte <strong>RR 0,31</strong> (IC 95 % 0,17–0,58 ; <strong>6 708</strong> grossesses dans 5 essais), regroupant quatre essais de récidive (<code>RR 0,34</code>, IC 95 % 0,18–0,64, <code>n = 1 846</code>) avec les données de premier cas issues de la série randomisée hongroise (<code>Czeizel 1994</code>, <code>n = 5 358</code> randomisées). La mention Cochrane <code>new_version</code> associée à cette référence désigne une mise à jour qui lui succède, et non une rétractation.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Ampleur de l&#x27;effet et persistance</h2>
+            <p>Réduction importante du risque relatif d&#x27;ATN (<code>72 %</code> en prévention de la récidive avec 4 mg ; <code>79 %</code> au nord et <code>41 %</code> au sud en prévention d&#x27;un premier cas avec 400 µg seuls). La persistance est binaire au plan structurel : le tube neural se referme correctement d&#x27;ici la 4e semaine post-conception, ou ne se referme pas. La réduction absolue du risque dépend fortement du statut initial en folates (<code>de 4,8 à 1,0 pour 1 000</code> en Chine du Nord carencée contre <code>de 1,0 à 0,6 pour 1 000</code> en Chine du Sud mieux pourvue en folates).</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Biais, hétérogénéité et facteurs de confusion</h2>
+            <p>Atténuation en études génétiquement informées : <strong>sans objet</strong> pour la prévention des ATN (établie par randomisation factorielle dans MRC 1991, par les essais randomisés hongrois et par l&#x27;enregistrement périconceptionnel prospectif dans Berry 1999). L&#x27;enrichissement alimentaire de base, le statut maternel en folates et la précocité de la prise (avant le 28e jour post-conception) expliquent les variations du bénéfice absolu. Confondre l&#x27;essai de récidive du MRC à <strong>4 mg</strong> avec la posologie de <strong>400 µg</strong> en population générale, ou assimiler une multivitamine à l&#x27;acide folique isolé, introduit un biais de transposition clinique.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>Ce que cela ne signifie pas (limites strictes)</h2>
+            <p>Cela ne signifie pas qu&#x27;une dose de 4 mg/jour convient à la population générale à faible risque, ni qu&#x27;une supplémentation débutée après un retard de règles peut prévenir des défauts d&#x27;ouverture du tube neural déjà passés au-delà de la fenêtre de fermeture d&#x27;environ 28 jours, ni que l&#x27;acide folique constitue un outil général d&#x27;optimisation cérébrale.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Ce qui demeure incertain</h2>
+            <p>La dose supérieure optimale de supplémentation dans les populations soumises à un enrichissement alimentaire obligatoire ; l&#x27;éventualité que de fortes doses d&#x27;acide folique dépassant les seuils cliniques modifient de rares issues métaboliques ; les effets de combinaisons de micronutriments sur le neurodéveloppement ultérieur.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>Quelle action est raisonnablement justifiée</h2>
+            <p>Pour toute personne en âge de procréer susceptible de débuter une grossesse, une supplémentation de <strong>400–800 µg/jour</strong> commencée au moins un mois avant la conception, en complément des politiques d&#x27;enrichissement alimentaire, est solidement justifiée. Une posologie thérapeutique plus élevée (<strong>4–5 mg/jour</strong> sous supervision médicale) est réservée aux indications cliniques à haut risque définies : antécédent de grossesse atteinte d&#x27;ATN, traitement antiépileptique par valproate ou carbamazépine, diabète prégestationnel de type 1 ou 2 ou syndromes sévères de malabsorption.</p>
+        </section>
+        
+
+        
+        
+        <section class="brief-section">
+            <h2>Sources primaires vérifiées et identifiants DOI</h2>
+            <p>- De-Regil et al. (2015), <em>Cochrane Database of Systematic Reviews</em> (DOI : <a href="https://doi.org/10.1002/14651858.CD007950.pub3">10.1002/14651858.CD007950.pub3</a>)
+- MRC Vitamin Study Research Group / Wald et al. (1991), <em>Lancet</em> (DOI : <a href="https://doi.org/10.1016/0140-6736(91">10.1016/0140-6736(91)90133-A</a>90133-A))
+- Czeizel &amp; Dudás (1992), <em>New England Journal of Medicine</em> (DOI : <a href="https://doi.org/10.1056/NEJM199212243272602">10.1056/NEJM199212243272602</a>)
+- Berry et al. (1999), <em>New England Journal of Medicine</em> (DOI : <a href="https://doi.org/10.1056/NEJM199911113412001">10.1056/NEJM199911113412001</a>)</p>
+        </section>
+        
+        
+        <aside class="book-cta" aria-labelledby="book-cta-heading">
+            <h2 id="book-cta-heading">Découvrir l&#x27;ouvrage complet</h2>
+            <p>Chaque fiche de ce recueil éclaire un chapitre de L&#x27;Atlas de la parentalité, croisant études primaires, audits de confusion génétique et discernement parental de la conception à trois ans.</p>
+            <div class="cta-row"><a href="https://www.amazon.fr/dp/B0HTKF8MJ4" class="cta-btn" target="_blank" rel="noopener noreferrer">Édition Kindle</a><a href="https://www.amazon.fr/dp/B0HV2PYN9H" class="cta-btn" target="_blank" rel="noopener noreferrer">Broché (6&quot;×9&quot;)</a></div>
+        </aside>
+        
+    </main>
+
+    <footer>
+        <p>Publié par Realized Press · R. Torrealba · Fiches scientifiques vérifiées sur sources primaires</p>
+    </footer>
+</div>
+</body>
+</html>

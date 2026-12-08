@@ -1,0 +1,60 @@
+{
+  "kdp_select_safe": true,
+  "max_allowed_excerpt_ratio": 0.05,
+  "generated_date": "2026-12-08",
+  "locales": {
+    "en": {
+      "brief_count": 9,
+      "compendium_pdf": "en/briefs/parenthood-atlas-en-evidence-briefs-compendium.pdf",
+      "excerpt_words": 702,
+      "total_book_words": 46207,
+      "excerpt_ratio": 0.0152,
+      "live_asins": [
+        "B0H3HFD6HX",
+        "B0HT4WCV1G",
+        "B0HV2KTHX6"
+      ]
+    },
+    "es": {
+      "brief_count": 9,
+      "compendium_pdf": "es/briefs/parenthood-atlas-es-evidence-briefs-compendium.pdf",
+      "excerpt_words": 730,
+      "total_book_words": 51311,
+      "excerpt_ratio": 0.0142,
+      "live_asins": [
+        "B0HV1S4FV8",
+        "B0HV2G59VD",
+        "B0HV4VKVVL"
+      ]
+    },
+    "fr": {
+      "brief_count": 9,
+      "compendium_pdf": "fr/briefs/parenthood-atlas-fr-evidence-briefs-compendium.pdf",
+      "excerpt_words": 685,
+      "total_book_words": 50106,
+      "excerpt_ratio": 0.0137,
+      "live_asins": [
+        "B0HTKF8MJ4",
+        "B0HV2PYN9H"
+      ]
+    }
+  },
+  "architectures_of_memory": {
+    "brief_count": 5,
+    "brief_slugs": [
+      "bengio-1994-long-term-dependencies-gradient-descent",
+      "hochreiter-1997-constant-error-carousel",
+      "vaswani-2017-attention-is-all-you-need",
+      "liu-2024-lost-in-the-middle-long-context",
+      "cooper-2024-llm-unlearning-fragility"
+    ],
+    "compendium_pdf": "en/architectures-of-memory/briefs/architectures-of-memory-en-evidence-briefs-compendium.pdf",
+    "diagrams_count": 4,
+    "showcase_page": "en/architectures-of-memory/index.html"
+  },
+  "upcoming_slate_2027": [
+    "Architectures of Health",
+    "The Invisible Architecture",
+    "Constellations of Force: The Geometry of the Echo"
+  ]
+}

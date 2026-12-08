@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periconceptional Folic Acid and Neural-Tube Defects | Parenthood: The Atlas — Realized Press</title>
+    <meta name="description" content="Randomized and systematic-review evidence shows periconceptional folic acid substantially reduces neural-tube-defect risk; this does not generalize to all anomalies or to intelligence.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Skip to brief content</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Back to Realized Press Portal</a><a href="index.html" class="nav-back">← Back to Evidence Briefs</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Public Evidence Brief · Parenthood: The Atlas</div>
+            <h1 id="main-heading" tabindex="-1">Periconceptional Folic Acid and Neural-Tube Defects</h1>
+            <p class="description">Randomized and systematic-review evidence shows periconceptional folic acid substantially reduces neural-tube-defect risk; this does not generalize to all anomalies or to intelligence.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Verified Synthesis</span>
+                <span class="badge badge-grade">Certainty: High (Narrow Claim) / Low (Transfer)</span>
+                <span class="badge badge-domain">Pregnancy</span><span class="badge badge-domain">Nutrition</span>
+                <a href="prenatal-folate-ntd.pdf" class="download-pill" download aria-label="Download 2-Page PDF — Periconceptional Folic Acid and Neural-Tube Defects">Download 2-Page PDF</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Quantitative Anchors</h2>
+            <ul class="anchors-list"><li>Wald et al. / MRC Vitamin Study (1991, Lancet; N = 1,817 randomized, 1,195 completed pregnancies): 4 mg/day folic acid reduced NTD recurrence by 72% (RR 0.28, 95% CI 0.12-0.71; 3.5% to 1.0%, ARR 2.5 percentage points)</li><li>Berry et al. (1999, NEJM; N = 247,831 pregnancies): 400 mcg/day folic acid alone cut first-occurrence NTDs by 79% in high-baseline northern China (4.8 to 1.0 per 1,000; 85% with &gt;80% compliance) and 41% in southern China (1.0 to 0.6 per 1,000)</li><li>Czeizel &amp; Dudás (1992, NEJM; N = 4,156 known pregnancy outcomes): periconceptional multivitamin with 800 mcg folic acid yielded 0/2,104 vs 6/2,052 first-occurrence NTDs (P = 0.029)</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>What We Know (Narrowest Supported Conclusion)</h2>
+            <p>Daily periconceptional folic acid reduces neural-tube-defect (NTD) risk relative to no supplementation, but the clinical dose differs sharply by baseline risk. In <strong>high-risk recurrence</strong> (prior NTD-affected pregnancy), <strong>4 mg/day</strong> cut NTDs from <strong>3.5% to 1.0%</strong> (<strong>72% relative reduction</strong>; RR 0.28, 95% CI 0.12–0.71; absolute risk reduction 2.5 percentage points). For <strong>general-population first occurrence</strong>, prevention rests on <strong>400–800 mcg/day</strong>: a multivitamin with <strong>800 mcg</strong> folic acid eliminated NTDs in a Hungarian RCT (<code>0/2,104</code> vs <code>6/2,052</code>), and <strong>400 mcg/day</strong> of folic acid alone cut first-occurrence NTDs by <strong>79%</strong> in high-baseline northern China and <strong>41%</strong> in low-baseline southern China. The Cochrane synthesis reports <strong>RR 0.31</strong> (95% CI 0.17–0.58; Summary of Findings lists <strong>6,708</strong> across 5 trials). This is a structural embryonic closure outcome within the first ~28 days post-conception, not a general intelligence or &quot;optimal development&quot; claim.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>How Confident We Are</h2>
+            <p><strong>Grade</strong>: High for NTD prevention with periconceptional folic acid (400–800 mcg/day for first occurrence; 4–5 mg/day under medical supervision for defined high-risk pregnancies). <strong>Low</strong> for other congenital anomalies (Cochrane: clefts and cardiac defects, low-quality, CIs crossing 1) and for later cognition.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Evidence and Causal Assessment</h2>
+            <p>- <strong>Recurrence RCT — Wald et al. / MRC Vitamin Study Research Group (1991, <em>Lancet</em>, N = 1,817 randomized; 1,195 completed pregnancies):</strong> Established prevention of NTD <em>recurrence</em> with <strong>4 mg/day</strong> folic acid (<strong>RR 0.28</strong>, 95% CI 0.12–0.71; risk dropped from 3.5% to 1.0%, 2.5 percentage-point absolute reduction).
+- <strong>First-occurrence RCT — Czeizel &amp; Dudás (1992, <em>NEJM</em>, N = 4,156 known outcomes of 4,753 confirmed pregnancies):</strong> Tested a periconceptional multivitamin containing <strong>800 mcg</strong> folic acid versus trace elements in women without prior NTDs (<code>0/2,104</code> vs <code>6/2,052</code> NTDs, <code>P = 0.029</code>). Because the intervention combined folic acid with other micronutrients, single-nutrient isolation awaited China&#x27;s community intervention.
+- <strong>First-occurrence single-nutrient cohort intervention — Berry et al. (1999, <em>NEJM</em>, China–U.S. Collaborative Project, N = 247,831 pregnancies):</strong> Evaluated <strong>400 mcg/day</strong> folic acid <strong>alone</strong> without other vitamins. Periconceptional use lowered NTDs by <strong>79%</strong> in northern China (31,960 pregnancies; 4.8 to 1.0 per 1,000; <strong>85%</strong> among women with &gt;80% pill compliance) and <strong>41%</strong> in southern China (215,871 pregnancies; 1.0 to 0.6 per 1,000; <strong>40%</strong> with &gt;80% compliance).
+- <strong>Cochrane pooling — De-Regil et al. (2015, CD007950):</strong> Summary of Findings reports <strong>RR 0.31</strong> (95% CI 0.17–0.58; listed as <strong>6,708</strong> across 5 trials), pooling four recurrence trials (<code>RR 0.34</code>, 95% CI 0.18–0.64, <code>n = 1,846</code>) with first-occurrence data from the Hungarian randomized series (<code>Czeizel 1994</code>, <code>n = 5,358</code> randomized). Cochrane <code>new_version</code> on this record is a successor review, not a retraction.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Effect Size and Persistence</h2>
+            <p>Large relative-risk reduction for NTD (<code>72%</code> recurrence reduction with 4 mg; <code>79%</code> north / <code>41%</code> south first-occurrence reduction with 400 mcg alone). Persistence is binary at the structural level (neural tube closes cleanly by week 4 post-conception or does not). Absolute risk reduction depends strongly on baseline folate status (<code>4.8 to 1.0 per 1,000</code> in folate-poor northern China vs <code>1.0 to 0.6 per 1,000</code> in folate-replete southern China).</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Bias, Heterogeneity, and Confounding</h2>
+            <p>GI attenuation: <strong>n/a</strong> for NTD prevention (established by factorial randomization in MRC 1991, Hungarian RCTs, and prospective periconceptional registration in Berry 1999). Baseline fortification, maternal folate status, and early timing (prior to gestational day 28 post-conception) explain variation in absolute benefit. Mixing the <strong>4 mg</strong> MRC recurrence trial with <strong>400 mcg</strong> general-population dosing or confusing multivitamin vs isolated folic acid introduces translation bias.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>What This Does Not Mean (Strict Boundary Conditions)</h2>
+            <p>Does not mean 4 mg/day is appropriate for the general low-risk population, that supplementation after a missed period prevents neural-tube opening failures already past the ~day-28 closure window, or that folic acid is a general brain-optimization tool.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>What Remains Uncertain</h2>
+            <p>Optimal upper supplementation dose in mandatory-fortification populations; whether high-dose folic acid above clinical thresholds alters rare metabolic outcomes; effects of combined micronutrients on later neurodevelopment.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>What Action Is Reasonably Justified</h2>
+            <p>For the general reproductive-age population capable of pregnancy, <strong>400–800 mcg/day</strong> beginning at least one month before conception alongside food-fortification policy is strongly justified. Higher therapeutic dosing (<strong>4–5 mg/day</strong> under clinician guidance) is reserved for defined high-risk clinical indications: prior NTD-affected pregnancy, valproate or carbamazepine antiepileptic therapy, pre-gestational type 1/2 diabetes, or severe malabsorption syndromes.</p>
+        </section>
+        
+
+        
+        
+        <section class="brief-section">
+            <h2>Verified Primary Sources &amp; DOI Identifiers</h2>
+            <p>- De-Regil et al. (2015), <em>Cochrane Database of Systematic Reviews</em> (DOI: <a href="https://doi.org/10.1002/14651858.CD007950.pub3">10.1002/14651858.CD007950.pub3</a>)
+- MRC Vitamin Study Research Group / Wald et al. (1991), <em>Lancet</em> (DOI: <a href="https://doi.org/10.1016/0140-6736(91">10.1016/0140-6736(91)90133-A</a>90133-A))
+- Czeizel &amp; Dudás (1992), <em>New England Journal of Medicine</em> (DOI: <a href="https://doi.org/10.1056/NEJM199212243272602">10.1056/NEJM199212243272602</a>)
+- Berry et al. (1999), <em>New England Journal of Medicine</em> (DOI: <a href="https://doi.org/10.1056/NEJM199911113412001">10.1056/NEJM199911113412001</a>)</p>
+        </section>
+        
+        
+        <aside class="book-cta" aria-labelledby="book-cta-heading">
+            <h2 id="book-cta-heading">Explore the Complete Book</h2>
+            <p>Every brief in this collection anchors a full chapter in Parenthood: The Atlas, integrating primary studies, genetic-confounding audits, and practical judgment from conception to age three.</p>
+            <div class="cta-row"><a href="https://www.amazon.com/dp/B0H3HFD6HX" class="cta-btn" target="_blank" rel="noopener noreferrer">Kindle Edition</a><a href="https://www.amazon.com/dp/B0HT4WCV1G" class="cta-btn" target="_blank" rel="noopener noreferrer">Paperback (6&quot;×9&quot;)</a><a href="https://www.amazon.com/dp/B0HV2KTHX6" class="cta-btn" target="_blank" rel="noopener noreferrer">Hardcover Edition</a></div>
+        </aside>
+        
+    </main>
+
+    <footer>
+        <p>Published by Realized Press · R. Torrealba · Primary-Source Verified Research Briefs</p>
+    </footer>
+</div>
+</body>
+</html>

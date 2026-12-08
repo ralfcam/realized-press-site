@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La durée du regard est une mesure, non une fenêtre transparente sur la pensée | L&#x27;Atlas de la parentalité — Realized Press</title>
+    <meta name="description" content="Les méthodes fondées sur la durée du regard du nourrisson mesurent de façon fiable la discrimination perceptive, la nouveauté et la saillance attentionnelle en conditions contrôlées ; le temps de fixation visuelle ne constitue pas une lecture directe de connaissances conceptuelles riches, de croyances ou de théories innées.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Aller au contenu de la fiche</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Retour au portail Realized Press</a><a href="index.html" class="nav-back">← Retour aux fiches de preuves</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Fiche publique de preuves · L&#x27;Atlas de la parentalité</div>
+            <h1 id="main-heading" tabindex="-1">La durée du regard est une mesure, non une fenêtre transparente sur la pensée</h1>
+            <p class="description">Les méthodes fondées sur la durée du regard du nourrisson mesurent de façon fiable la discrimination perceptive, la nouveauté et la saillance attentionnelle en conditions contrôlées ; le temps de fixation visuelle ne constitue pas une lecture directe de connaissances conceptuelles riches, de croyances ou de théories innées.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Synthèse vérifiée</span>
+                <span class="badge badge-grade">Certitude: Élevée (fait ciblé) / Faible (transfert)</span>
+                <span class="badge badge-domain">Cognition</span>
+                <a href="looking-time-as-measurement.pdf" class="download-pill" download aria-label="Télécharger le PDF (2 pages) — La durée du regard est une mesure, non une fenêtre transparente sur la pensée">Télécharger le PDF (2 pages)</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Repères quantitatifs</h2>
+            <ul class="anchors-list"><li>Réplication du consortium ManyBabies 1 (N = 2 329 nourrissons dans 67 laboratoires) évaluant la préférence pour la parole adressée au nourrisson</li><li>Les préférences visuelles du nourrisson produisent des effets de groupe robustes (d = 0,35, IC 95 % [0,29 ; 0,42])</li><li>Forte vulnérabilité à l&#x27;état du moment durant la séance : la fatigue, la faim et la posture expliquent &gt; 30 % de la variance au niveau des essais</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>Ce que nous savons (conclusion la plus rigoureuse)</h2>
+            <p>La technique comportementale la plus répandue dans l&#x27;étude de la perception, de la cognition, du langage et du développement social du nourrisson repose sur une variante de la durée du regard (regard préférentiel, habituation/déshabituation et violation des attentes). Un regard plus prolongé indique une discrimination perceptive, une détection de nouveauté ou une allocation différentielle de l&#x27;attention entre des stimulus présentés. Il ne révèle pas, par lui-même, l&#x27;architecture représentationnelle ni le contenu conceptuel qui l&#x27;ont suscité.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Notre degré de certitude</h2>
+            <p><strong>Niveau de certitude :</strong> Élevé quant au fait que les méthodes fondées sur la durée du regard sont des instruments de mesure valides et reproductibles de la discrimination perceptive et de la saillance attentionnelle en conditions contrôlées de laboratoire. <strong>Faible</strong> quant au fait qu&#x27;un regard offre une fenêtre transparente sur des connaissances conceptuelles riches, des croyances ou des théories innées de type adulte dans un domaine donné.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Preuves et évaluation causale</h2>
+            <p>Aslin (2007), <em>Developmental Science</em>, formalise la logique de l&#x27;inférence à partir de la durée du regard et montre que la validité de toute conclusion dépend strictement de l&#x27;<em>hypothèse de liaison</em> reliant la variable mesurée (la durée de fixation) à un état cognitif sous-jacent. En l&#x27;absence d&#x27;une hypothèse de liaison explicite et testable, les écarts de durée du regard restent fondamentalement sous-déterminés. Haith (1998), <em>Infant Behavior and Development</em>, formule la critique empirique et théorique de référence face aux excès nativistes (<em>« Who put the cog in infant cognition? »</em>), en montrant que des propriétés perceptives de bas niveau (contraste visuel, vecteurs de mouvement, frontières spatiales et saillance oculaire) suffisent couramment à expliquer des préférences visuelles attribuées auparavant à des modèles mentaux élaborés de permanence de l&#x27;objet, d&#x27;arithmétique ou de morale. Le ManyBabies Consortium (Frank et al., 2020), <em>Advances in Methods and Practices in Psychological Science</em>, a quantifié empiriquement la dynamique de mesure de la durée du regard auprès de 2 329 nourrissons dans 67 laboratoires. Cette enquête multilaboratoire a confirmé la validité globale de la mesure tout en mettant au jour des variations systématiques de la taille d&#x27;effet selon le protocole utilisé (fixation centrale, écran unique ou préférence d&#x27;orientation de la tête), des gradients liés à l&#x27;âge développemental, ainsi qu&#x27;une forte variance interindividuelle et test-retest. L&#x27;identification est d&#x27;ordre méthodologique et métrologique : la durée du regard mesure l&#x27;engagement perceptif et attentionnel. Elle n&#x27;autorise pas empiriquement à traiter le temps de fixation visuelle comme la lecture directe d&#x27;une pensée propositionnelle inobservée.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Ampleur de l&#x27;effet et persistance</h2>
+            <p>Il n&#x27;existe aucune taille d&#x27;effet universelle et transposable pour « ce que signifie un regard ». D&#x27;un laboratoire à l&#x27;autre, les préférences visuelles du nourrisson produisent des effets modérés à importants pour les contrastes perceptifs élémentaires et la nouveauté en conditions contrôlées (ManyBabies 2020 a observé un <em>d</em> de Cohen méta-analytique de 0,35 à 0,45 selon la mise en œuvre du protocole), mais ces écarts reflètent des contrastes attentionnels immédiats, propres au stimulus présenté. Ils ne forment pas un capital cognitif durable et ne prédisent pas l&#x27;intelligence développementale individuelle à long terme.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Biais, hétérogénéité et facteurs de confusion</h2>
+            <p>Atténuation en études génétiquement informées : <strong>sans objet</strong> (propriété méthodologique de mesure, et non association phénotypique populationnelle observationnelle). Les biais intra-séance en laboratoire sont considérables : l&#x27;état du nourrisson (vigilance, agitation, fatigue), l&#x27;adaptation sensorielle, les effets d&#x27;ordre des essais, les déséquilibres de saillance visuelle et la régression vers la moyenne faussent couramment les mesures de regard. Les données multilaboratoires montrent que les études isolées reposant sur des effectifs de <em>N</em> = 12–16 par condition manquent de puissance statistique et s&#x27;exposent au biais de publication ainsi qu&#x27;à la flexibilité analytique.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>Ce que cela ne signifie pas (limites strictes)</h2>
+            <p>Cela ne signifie pas que la recherche reposant sur la durée du regard chez le nourrisson est invalide ni qu&#x27;elle doit être écartée. Cela ne signifie pas non plus que les bébés sont dépourvus de capacités perceptives. En revanche, ces travaux n&#x27;autorisent pas à interpréter un regard de 3 secondes en laboratoire devant un événement « impossible » comme la preuve qu&#x27;un nourrisson possède des lois innées de mécanique physique, des théories arithmétiques ou un jugement moral. Détecter une discordance visuelle n&#x27;équivaut pas à détenir une théorie conceptuelle.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Ce qui demeure incertain</h2>
+            <p>La mesure dans laquelle certains dispositifs précis de violation des attentes se répliquent au sein de consortiums multilaboratoires indépendants, la manière dont les réponses visuelles se dissocient systématiquement de la recherche motrice ou des choix d&#x27;action ultérieurs (comme dans le décalage classique entre regarder et attraper pour la permanence de l&#x27;objet), et les différences individuelles dans les stratégies d&#x27;exploration visuelle selon les supports présentés.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>Quelle action est raisonnablement justifiée</h2>
+            <p>Parents et éducateurs peuvent ignorer les produits commerciaux et les discours grand public affirmant que les schémas de regard du bébé prouvent un enseignement cognitif avancé ou un « génie » précoce. Toute affirmation expérimentale sur ce qu&#x27;un nourrisson « sait » doit toujours être nuancée en nommant l&#x27;indice comportemental précis (la durée du regard) ainsi que les interprétations perceptives alternatives.</p>
+        </section>
+        
+
+        
+        
+        <section class="brief-section">
+            <h2>Sources primaires vérifiées et identifiants DOI</h2>
+            <p>- Aslin (2007), <em>Developmental Science</em> (DOI : <a href="https://doi.org/10.1111/j.1467-7687.2007.00563.x">10.1111/j.1467-7687.2007.00563.x</a>)
+- Haith (1998), <em>Infant Behavior and Development</em> (DOI : <a href="https://doi.org/10.1016/s0163-6383(98">10.1016/s0163-6383(98)90001-7</a>90001-7))
+- ManyBabies Consortium / Frank et al. (2020), <em>Advances in Methods and Practices in Psychological Science</em> (DOI : <a href="https://doi.org/10.1177/2515245919900809">10.1177/2515245919900809</a>)</p>
+        </section>
+        
+        
+        <aside class="book-cta" aria-labelledby="book-cta-heading">
+            <h2 id="book-cta-heading">Découvrir l&#x27;ouvrage complet</h2>
+            <p>Chaque fiche de ce recueil éclaire un chapitre de L&#x27;Atlas de la parentalité, croisant études primaires, audits de confusion génétique et discernement parental de la conception à trois ans.</p>
+            <div class="cta-row"><a href="https://www.amazon.fr/dp/B0HTKF8MJ4" class="cta-btn" target="_blank" rel="noopener noreferrer">Édition Kindle</a><a href="https://www.amazon.fr/dp/B0HV2PYN9H" class="cta-btn" target="_blank" rel="noopener noreferrer">Broché (6&quot;×9&quot;)</a></div>
+        </aside>
+        
+    </main>
+
+    <footer>
+        <p>Publié par Realized Press · R. Torrealba · Fiches scientifiques vérifiées sur sources primaires</p>
+    </footer>
+</div>
+</body>
+</html>

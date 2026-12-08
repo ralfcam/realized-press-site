@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Référenciation sociale du nourrisson en situation d&#x27;incertitude | L&#x27;Atlas de la parentalité — Realized Press</title>
+    <meta name="description" content="Vers la fin de la première année, les nourrissons peuvent utiliser le signal émotionnel d&#x27;un adulte familier pour réguler leur approche ou leur retrait dans une situation ambiguë ; la référenciation sociale ne constitue pas une classification de l&#x27;attachement.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Aller au contenu de la fiche</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Retour au portail Realized Press</a><a href="index.html" class="nav-back">← Retour aux fiches de preuves</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Fiche publique de preuves · L&#x27;Atlas de la parentalité</div>
+            <h1 id="main-heading" tabindex="-1">Référenciation sociale du nourrisson en situation d&#x27;incertitude</h1>
+            <p class="description">Vers la fin de la première année, les nourrissons peuvent utiliser le signal émotionnel d&#x27;un adulte familier pour réguler leur approche ou leur retrait dans une situation ambiguë ; la référenciation sociale ne constitue pas une classification de l&#x27;attachement.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Synthèse vérifiée</span>
+                <span class="badge badge-grade">Certitude: Élevée (fait ciblé) / Faible (transfert)</span>
+                <span class="badge badge-domain">Social</span><span class="badge badge-domain">Régulation</span>
+                <a href="infant-social-referencing.pdf" class="download-pill" download aria-label="Télécharger le PDF (2 pages) — Référenciation sociale du nourrisson en situation d&#x27;incertitude">Télécharger le PDF (2 pages)</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Repères quantitatifs</h2>
+            <ul class="anchors-list"><li>Paradigme de la falaise visuelle à une profondeur ambiguë de 30 cm (Sorce, Emde, Klinnert &amp; Campos, 1985)</li><li>Taux de traversée de 74 % chez le nourrisson lorsque la mère adopte une expression faciale joyeuse et encourageante, contre 0 % face à une expression de peur</li><li>Dynamique d&#x27;évaluation triadique : le nourrisson consulte spécifiquement le visage de l&#x27;adulte en situation d&#x27;ambiguïté environnementale</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>Ce que nous savons (conclusion la plus rigoureuse)</h2>
+            <p>Face à une situation ambiguë, les nourrissons en fin de première année se tournent souvent vers le visage d&#x27;un adulte familier, puis avancent ou reculent en accord avec ce signal. Sur la falaise visuelle, Sorce, Emde, Campos &amp; Klinnert (1985) ont observé que la majorité des bébés traversaient vers un parent souriant, tandis que presque aucun ne franchissait le seuil face à une expression de peur. Walden &amp; Ogan (1988) ont retracé la référenciation sociale comme une habileté qui se développe progressivement au cours des deux premières années, et non comme un déclic soudain.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Notre degré de certitude</h2>
+            <p><strong>Niveau de certitude :</strong> Élevé quant à l&#x27;existence de ce phénomène de laboratoire en situation d&#x27;incertitude auprès d&#x27;un adulte familier. <strong>Faible</strong> quant à l&#x27;idée que la fréquence des coups d&#x27;œil vers l&#x27;adulte mesure la valeur parentale, la sécurité de l&#x27;attachement ou la personnalité future.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Preuves et évaluation causale</h2>
+            <p>L&#x27;étude de la falaise visuelle repose sur une manipulation expérimentale de l&#x27;expression faciale de l&#x27;adulte dans un dispositif physique rendant le dénivelé ambigu à une profondeur précise. Cette identification surpasse nettement une simple corrélation du type « regarde davantage son parent ». Il n&#x27;en demeure pas moins une tâche de laboratoire : la falaise de verre, le jouet et l&#x27;expression mimée ne reproduisent pas un foyer. Walden &amp; Ogan (1988) apportent un programme de recherche indépendant (autre laboratoire, développement progressif sur deux ans, jouets ambigus plutôt qu&#x27;une falaise) — une réplication conceptuelle de la référenciation en situation d&#x27;incertitude, et non une étude de l&#x27;attachement domestique.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Ampleur de l&#x27;effet et persistance</h2>
+            <p>Le résultat classique est catégoriel sur un petit échantillon (traverser ou ne pas traverser), non une taille d&#x27;effet standardisée transposable à une « compétence sociale » générale. Ces études ne mesurent pas la persistance d&#x27;un trait individuel.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Biais, hétérogénéité et facteurs de confusion</h2>
+            <p>Atténuation en études génétiquement informées : <strong>sans objet</strong>. Les expressions mimées sur consigne, l&#x27;identité de l&#x27;adulte, le stade de locomotion du nourrisson et la manière dont l&#x27;expérimentateur définit l&#x27;« ambiguïté » façonnent tous la mesure. La réserve envers les inconnus peut coexister dans le même temps et relève d&#x27;une autre analyse.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>Ce que cela ne signifie pas (limites strictes)</h2>
+            <p>Cela ne signifie pas que la méfiance envers les inconnus trahit un attachement insécure, ni qu&#x27;un parent qui laisse paraître sa peur blesse son enfant. Consulter le regard d&#x27;un adulte revient à recueillir une information, non à soumettre la relation à un examen de pureté.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Ce qui demeure incertain</h2>
+            <p>La manière dont la référenciation sociale s&#x27;exerce auprès d&#x27;adultes non parentaux, d&#x27;une culture à l&#x27;autre, ainsi que lorsque le signal de l&#x27;adulte entre en conflit avec l&#x27;exploration propre du nourrisson.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>Quelle action est raisonnablement justifiée</h2>
+            <p>La présence ordinaire d&#x27;un adulte de confiance dans les situations nouvelles concorde avec ces résultats. En revanche, entraîner les parents à mettre en scène des exercices de référenciation ou interpréter la prudence d&#x27;un bébé comme un échec d&#x27;attachement n&#x27;en découle aucunement.</p>
+        </section>
+        
+
+        
+        
+        <section class="brief-section">
+            <h2>Sources primaires vérifiées et identifiants DOI</h2>
+            <p>- Sorce, Emde, Campos &amp; Klinnert (1985), <em>Developmental Psychology</em> (DOI : <a href="https://doi.org/10.1037/0012-1649.21.1.195">10.1037/0012-1649.21.1.195</a>)
+- Walden &amp; Ogan (1988), <em>Child Development</em> (DOI : <a href="https://doi.org/10.1111/j.1467-8624.1988.tb01492.x">10.1111/j.1467-8624.1988.tb01492.x</a>)</p>
+        </section>
+        
+        
+        <aside class="book-cta" aria-labelledby="book-cta-heading">
+            <h2 id="book-cta-heading">Découvrir l&#x27;ouvrage complet</h2>
+            <p>Chaque fiche de ce recueil éclaire un chapitre de L&#x27;Atlas de la parentalité, croisant études primaires, audits de confusion génétique et discernement parental de la conception à trois ans.</p>
+            <div class="cta-row"><a href="https://www.amazon.fr/dp/B0HTKF8MJ4" class="cta-btn" target="_blank" rel="noopener noreferrer">Édition Kindle</a><a href="https://www.amazon.fr/dp/B0HV2PYN9H" class="cta-btn" target="_blank" rel="noopener noreferrer">Broché (6&quot;×9&quot;)</a></div>
+        </aside>
+        
+    </main>
+
+    <footer>
+        <p>Publié par Realized Press · R. Torrealba · Fiches scientifiques vérifiées sur sources primaires</p>
+    </footer>
+</div>
+</body>
+</html>

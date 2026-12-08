@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architectures of Memory | Realized Press — Public Evidence Briefs</title>
+    <meta name="description" content="Five volumes, sixteen architectural diagrams, and five free primary-source Evidence Briefs on how neural networks, organizations, and human minds remember and forget.">
+    <link rel="canonical" href="https://ralfcam.github.io/realized-press-site/en/architectures-of-memory/">
+    <link rel="icon" type="image/png" href="../../assets/favicon-192.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Architectures of Memory | Realized Press">
+    <meta property="og:description" content="Complete 5-Volume Edition (370 pages, 16 diagrams) & Book 4: The Context Window. Launching Wide on Amazon Dec 13, 2026.">
+    <meta property="og:image" content="https://ralfcam.github.io/realized-press-site/assets/cover-aom-omnibus.jpg">
+    <meta property="og:url" content="https://ralfcam.github.io/realized-press-site/en/architectures-of-memory/">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BookSeries", "name": "The Architectures of Memory", "inLanguage": "en", "url": "https://ralfcam.github.io/realized-press-site/en/architectures-of-memory/", "image": "https://ralfcam.github.io/realized-press-site/assets/cover-aom-omnibus.jpg", "author": {"@type": "Person", "name": "R. Torrealba"}, "publisher": {"@type": "Organization", "name": "Realized Press"}, "description": "Five volumes, 16 monochrome architectural diagrams, and 69 primary-source dossiers examining memory, persistence, and forgetting across machine learning, organizations, and philosophy."}</script>
+    <style>
+        :root {
+            --slate: #0f172a;
+            --gold: #d97706;
+            --gold-bright: #f59e0b;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --text: #1f2937;
+            --muted: #4b5563;
+            --border: #e5e7eb;
+            --max-w: 1120px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-block-size: 100dvh;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: var(--text);
+            background: var(--ivory);
+            line-height: 1.6;
+        }
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 200;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.7rem 1.1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            outline: 3px solid var(--gold);
+        }
+        :where(a:any-link, button, input, summary):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        .site-header { background: var(--slate); color: #f9fafb; border-bottom: 2px solid var(--gold); }
+        .header-inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #f9fafb;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            font-size: 0.95rem;
+        }
+        .brand-seal { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(217, 119, 6, 0.55); }
+        .primary-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; margin: 0; }
+        .primary-nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0.45rem 0.65rem;
+            min-block-size: 38px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 5px;
+        }
+        .primary-nav a:hover { color: #fbbf24; background: rgba(255, 255, 255, 0.06); }
+        .hero {
+            background: linear-gradient(165deg, #0f172a 0%, #172033 72%, #1f2937 100%);
+            color: #f9fafb;
+            padding: clamp(2rem, 5vw, 4rem) 1.25rem;
+        }
+        .hero-inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(220px, 320px);
+            gap: clamp(1.5rem, 4vw, 3.25rem);
+            align-items: center;
+        }
+        @media (max-width: 780px) {
+            .hero-inner { grid-template-columns: 1fr; }
+            .hero-cover-wrap { order: -1; max-width: 240px; margin: 0 auto; }
+        }
+        .eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #fbbf24;
+            margin: 0 0 0.6rem;
+        }
+        .hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
+            line-height: 1.15;
+            margin: 0 0 0.75rem;
+            color: #ffffff;
+        }
+        .hero-subtitle {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-size: clamp(1.05rem, 0.9rem + 0.7vw, 1.28rem);
+            color: #fde68a;
+            margin: 0 0 1rem;
+        }
+        .hero-lead { color: #e5e7eb; font-size: 1rem; max-width: 62ch; margin: 0 0 1.4rem; }
+        .stats-row { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+        .stats-row li { display: flex; flex-direction: column; }
+        .stat-val { font-weight: 800; font-size: 1.05rem; color: #ffffff; }
+        .stat-lbl { font-size: 0.78rem; color: #cbd5e1; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .btn-gold, .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: 46px;
+            padding: 0.65rem 1.2rem;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            border: 2px solid transparent;
+        }
+        .btn-gold { background: var(--gold); color: #111827; }
+        .btn-gold:hover { background: var(--gold-bright); }
+        .btn-outline { background: transparent; color: #f9fafb; border-color: rgba(251, 191, 36, 0.7); }
+        .btn-outline:hover { background: rgba(251, 191, 36, 0.14); }
+        .hero-cover {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 2 / 3;
+            border-radius: 8px;
+            box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            display: block;
+        }
+        .buy-strip { background: #ffffff; border-bottom: 1px solid var(--border); padding: 1.4rem 1.25rem; }
+        .section-inner { max-width: var(--max-w); margin: 0 auto; }
+        .buy-strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+        .buy-heading { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+        .buy-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+        .buy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-block-size: 44px;
+            padding: 0.55rem 1rem;
+            border-radius: 7px;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            color: var(--slate);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .buy-btn-upcoming { background: #fffbeb; border-color: rgba(217, 119, 6, 0.45); }
+        .buy-price { background: rgba(217, 119, 6, 0.16); color: #92400e; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 700; font-size: 0.82rem; }
+        .content-section { padding: clamp(2.25rem, 5vw, 3.5rem) 1.25rem; }
+        .content-section-alt { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .section-title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem); color: var(--slate); margin: 0 0 0.5rem; }
+        .section-intro { color: var(--muted); max-width: 68ch; margin: 0 0 1.5rem; }
+        .editions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; }
+        .edition-card {
+            container-type: inline-size;
+            display: grid;
+            grid-template-columns: 120px minmax(0, 1fr);
+            gap: 1.1rem;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 1.1rem;
+        }
+        .edition-thumb { width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 5px; display: block; border: 1px solid var(--border); }
+        .edition-lang { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-deep); }
+        .edition-body h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; margin: 0.25rem 0 0.4rem; color: var(--slate); }
+        .edition-body p { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.5rem; }
+        .compendium-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--slate);
+            color: #f9fafb;
+            border-left: 5px solid var(--gold);
+            border-radius: 9px;
+            padding: 1.35rem 1.6rem;
+            margin-bottom: 1.5rem;
+        }
+        .compendium-cta h3 { margin: 0 0 0.3rem; font-size: 1.12rem; color: #fbbf24; }
+        .compendium-cta p { margin: 0; font-size: 0.92rem; color: #e5e7eb; max-width: 62ch; }
+        .explorer-controls { background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 1.4rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.8rem; }
+        .search-field { flex: 1 1 280px; display: flex; flex-direction: column; gap: 0.3rem; }
+        .search-field label { font-size: 0.82rem; font-weight: 700; color: var(--slate); }
+        .search-field input { min-block-size: 42px; padding: 0.5rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; background: #f8fafc; }
+        .result-status { font-size: 0.84rem; font-weight: 600; color: var(--muted); margin: 0; }
+        .briefs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.15rem; }
+        .brief-card-wrap { container-type: inline-size; }
+        .brief-card { height: 100%; display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 1.2rem 1.25rem; }
+        .brief-card-top { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; margin-bottom: 0.65rem; }
+        .grade-pill { font-size: 0.72rem; font-weight: 700; background: #dcfce7; color: #166534; padding: 0.18rem 0.55rem; border-radius: 999px; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .tag { font-size: 0.7rem; font-weight: 600; background: #f1f5f9; color: #334155; padding: 0.14rem 0.45rem; border-radius: 4px; }
+        .brief-card h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; margin: 0 0 0.5rem; line-height: 1.32; }
+        .brief-card h3 a { color: var(--slate); text-decoration: none; }
+        .brief-card h3 a:hover { color: var(--gold-deep); text-decoration: underline; }
+        .brief-desc { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.75rem; flex: 1; }
+        .brief-boundary { background: #fef2f2; border-left: 3px solid #dc2626; border-radius: 4px; padding: 0.45rem 0.65rem; margin-bottom: 0.85rem; font-size: 0.82rem; }
+        .brief-boundary summary { font-weight: 700; color: #991b1b; cursor: pointer; }
+        .brief-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+        .card-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 38px; padding: 0.42rem 0.85rem; border-radius: 6px; font-size: 0.82rem; font-weight: 700; text-decoration: none; background: #f3f4f6; color: var(--slate); border: 1px solid #d1d5db; }
+        .card-btn:hover { border-color: var(--gold); background: #fffbeb; }
+        .card-btn-pdf { background: var(--slate); color: #ffffff; border-color: var(--slate); }
+        .diagrams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.25rem; }
+        .diagram-card { margin: 0; background: #ffffff; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; }
+        .diagram-img { width: 100%; height: auto; display: block; background: #ffffff; border-bottom: 1px solid var(--border); }
+        .diagram-card figcaption { padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.86rem; color: var(--muted); }
+        .diagram-card figcaption strong { color: var(--slate); font-size: 0.92rem; }
+        .method-stack { display: flex; flex-direction: column; gap: 0.75rem; max-width: 78ch; }
+        .method-item { background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 7px; padding: 0.9rem 1.15rem; }
+        .method-item summary { font-weight: 700; color: var(--slate); cursor: pointer; }
+        .method-item p { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.94rem; }
+        .empty-state { text-align: center; color: var(--muted); font-weight: 600; padding: 1.5rem; }
+        .site-footer { background: var(--slate); color: #cbd5e1; padding: 2rem 1.25rem; text-align: center; font-size: 0.84rem; border-top: 2px solid var(--gold); }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="../index.html" class="brand">
+            <img src="../../assets/favicon-192.png" alt="Realized Press monogram seal" width="40" height="40" class="brand-seal">
+            <span>REALIZED PRESS</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+            <ul>
+                <li><a href="../index.html">← Parenthood: The Atlas</a></li>
+                <li><a href="#editions">Editions</a></li>
+                <li><a href="#briefs">5 Public Briefs</a></li>
+                <li><a href="#diagrams">Diagrams</a></li>
+                <li><a href="#method">Three Lenses</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <p class="eyebrow">Realized Press · R. Torrealba · Launching Dec 13, 2026 (Wide)</p>
+                <h1 id="main-heading" tabindex="-1">The Architectures of Memory</h1>
+                <p class="hero-subtitle">Memory, Persistence, and Forgetting Across Machine Learning, Organizations, and Philosophy</p>
+                <p class="hero-lead">Five volumes, 16 monochrome Swiss architectural diagrams, and 323 co-located primary-source footnotes tracing seventy years of finite memory systems—from 1958 perceptrons and vanishing gradients to KV-cache walls, agent memory taxonomies, and the mathematical limits of machine unlearning.</p>
+                <ul class="stats-row">
+                    <li><span class="stat-val">5 Volumes / 370p</span><span class="stat-lbl">Complete Omnibus + Book 4 Monograph</span></li>
+                    <li><span class="stat-val">16 Diagrams</span><span class="stat-lbl">300+ DPI Architectural Figures</span></li>
+                    <li><span class="stat-val">69 Primary Dossiers</span><span class="stat-lbl">Zero Retracted Citations</span></li>
+                </ul>
+                <div class="hero-actions">
+                    <a href="briefs/architectures-of-memory-en-evidence-briefs-compendium.pdf" class="btn-gold" download>Free 5-Brief Compendium PDF</a>
+                    <a href="#diagrams" class="btn-outline">Preview 4 Book-4 Diagrams</a>
+                </div>
+            </div>
+            <div class="hero-cover-wrap">
+                <picture>
+                    <source srcset="../../assets/cover-aom-omnibus.webp" type="image/webp">
+                    <img src="../../assets/cover-aom-omnibus.jpg" alt="Cover of The Architectures of Memory: Complete Edition by R. Torrealba" width="640" height="960" fetchpriority="high" class="hero-cover">
+                </picture>
+            </div>
+        </div>
+    </section>
+
+    <section id="editions" class="buy-strip">
+        <div class="section-inner buy-strip-inner">
+            <h2 class="buy-heading">Wave 3D Release · Dec 13, 2026 (Wide)</h2>
+            <div class="buy-row"><span class="buy-btn buy-btn-upcoming"><span class="buy-fmt">Kindle eBook (Wide)</span><span class="buy-price">$9.99 · Dec 13</span></span><span class="buy-btn buy-btn-upcoming"><span class="buy-fmt">Paperback 6&quot;×9&quot; (370p)</span><span class="buy-price">$24.99 · Dec 13</span></span><span class="buy-btn buy-btn-upcoming"><span class="buy-fmt">Case Laminate Hardcover (370p)</span><span class="buy-price">$34.99 · Dec 13</span></span></div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-inner">
+            <h2 class="section-title">Two Entry Points on Launch Day</h2>
+            <p class="section-intro">Start with the flagship 5-volume Complete Edition for the full 70-year synthesis, or jump straight into Book 4 for a focused 80-page engineering and governance monograph on modern long-context LLMs.</p>
+            <div class="editions-grid">
+                <article class="edition-card">
+                    <picture>
+                        <source srcset="../../assets/cover-aom-omnibus.webp" type="image/webp">
+                        <img src="../../assets/cover-aom-omnibus.jpg" alt="The Architectures of Memory: Complete Edition cover" width="640" height="960" loading="lazy" class="edition-thumb">
+                    </picture>
+                    <div class="edition-body">
+                        <span class="edition-lang">Complete Edition · 370 Pages · 16 Diagrams</span>
+                        <h3>The Architectures of Memory (Books 1–5)</h3>
+                        <p>Unites <em>The Vanishing Signal</em>, <em>The Forget Gate</em>, <em>The Weight of Attention</em>, <em>The Context Window</em>, and <em>The Architecture of Forgetting</em> in Kindle ($9.99), Paperback ($24.99), and Case Laminate Hardcover ($34.99).</p>
+                    </div>
+                </article>
+                <article class="edition-card">
+                    <picture>
+                        <source srcset="../../assets/cover-aom-book4.webp" type="image/webp">
+                        <img src="../../assets/cover-aom-book4.jpg" alt="Book 4: The Context Window cover" width="640" height="960" loading="lazy" class="edition-thumb">
+                    </picture>
+                    <div class="edition-body">
+                        <span class="edition-lang">Book 4 Standalone · 80 Pages · 4 Diagrams</span>
+                        <h3>The Context Window: What Does Scale Actually Know?</h3>
+                        <p>A concise engineering and AI-governance monograph on attention dilution, PagedAttention KV-cache walls, CoALA agent memory, Mamba state-space models, and NIST AI RMF compliance—Kindle ($4.99) and Paperback ($12.99).</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="briefs" class="content-section content-section-alt">
+        <div class="section-inner">
+            <h2 class="section-title">Five Flagship Public Evidence Briefs</h2>
+            <p class="section-intro">One primary-source 2-page synthesis from each volume of the series—auditing what foundational papers establish, where empirical limits hold, and what they do not prove.</p>
+            <div class="compendium-cta">
+                <div>
+                    <h3>Complete 5-Brief Public Compendium</h3>
+                    <p>All five flagship syntheses—from Bengio (1994) and Hochreiter &amp; Schmidhuber (1997) to Vaswani (2017), Liu (2024), and Cooper (2024)—in a single print-ready A4 PDF. Free direct download, zero sign-up.</p>
+                </div>
+                <a href="briefs/architectures-of-memory-en-evidence-briefs-compendium.pdf" class="btn-gold" download>Download 5-Brief PDF</a>
+            </div>
+            <search class="explorer-controls">
+                <div class="search-field">
+                    <label for="aom-brief-search">Filter briefs by architecture, author, or concept</label>
+                    <input id="aom-brief-search" type="search" placeholder="e.g., attention, LSTM, unlearning, vanishing gradient…">
+                </div>
+                <p id="aom-brief-count" class="result-status" aria-live="polite">Showing 5 of 5 verified briefs</p>
+            </search>
+            <div id="aom-briefs-grid" class="briefs-grid">
+                
+        <div class="brief-card-wrap" data-search="the dilemma of long-term dependencies in gradient descent (bengio et al. 1994) yoshua bengio, patrice simard, and paolo frasconi proved that in recurrent neural networks, the mathematical conditions required to robustly store information against noise force error gradients to decay exponentially over time. bengio et al. did not prove that recurrent networks cannot represent long sequences; they proved that gradient descent cannot *learn* such representations from random initializations when training signals must traverse long unrolled sequences of contracting jacobians. rnn long-term-dependencies vanishing-gradient dynamical-systems bengio">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Rnn</span><span class="tag">Long Term Dependencies</span><span class="tag">Vanishing Gradient</span></div>
+                </div>
+                <h3><a href="briefs/bengio-1994-long-term-dependencies-gradient-descent.html">The Dilemma of Long-Term Dependencies in Gradient Descent (Bengio et al. 1994)</a></h3>
+                <p class="brief-desc">Yoshua Bengio, Patrice Simard, and Paolo Frasconi proved that in recurrent neural networks, the mathematical conditions required to robustly store information against noise force error gradients to decay exponentially over time.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>Bengio et al. did not prove that recurrent networks cannot represent long sequences; they proved that gradient descent cannot <em>learn</em> such representations from random initializations when training signals must traverse long unrolled sequences of contracting Jacobians.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/bengio-1994-long-term-dependencies-gradient-descent.html" class="card-btn" aria-label="Read Brief: The Dilemma of Long-Term Dependencies in Gradient Descent (Bengio et al. 1994)">Read Brief</a>
+                    <a href="briefs/bengio-1994-long-term-dependencies-gradient-descent.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: The Dilemma of Long-Term Dependencies in Gradient Descent (Bengio et al. 1994)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-search="the constant error carousel in long short-term memory (hochreiter &amp; schmidhuber 1997) linear additive recurrent self-connections with unit weight enforce constant error flow, circumventing the exponential vanishing and exploding gradients of multiplicative recurrent backpropagation. the constant error carousel does not give recurrent neural networks infinite memory capacity or arbitrary key-value addressability; the cell stores a single scalar (or vector across units) summary rather than indexed temporal records. furthermore, constant error flow does not eliminate optimization non-convexity or local minima. lstm constant-error-carousel vanishing-gradient recurrent-neural-networks">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Lstm</span><span class="tag">Constant Error Carousel</span><span class="tag">Vanishing Gradient</span></div>
+                </div>
+                <h3><a href="briefs/hochreiter-1997-constant-error-carousel.html">The Constant Error Carousel in Long Short-Term Memory (Hochreiter &amp; Schmidhuber 1997)</a></h3>
+                <p class="brief-desc">Linear additive recurrent self-connections with unit weight enforce constant error flow, circumventing the exponential vanishing and exploding gradients of multiplicative recurrent backpropagation.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>The Constant Error Carousel does not give recurrent neural networks infinite memory capacity or arbitrary key-value addressability; the cell stores a single scalar (or vector across units) summary rather than indexed temporal records. Furthermore, constant error flow does not eliminate optimization non-convexity or local minima.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/hochreiter-1997-constant-error-carousel.html" class="card-btn" aria-label="Read Brief: The Constant Error Carousel in Long Short-Term Memory (Hochreiter &amp; Schmidhuber 1997)">Read Brief</a>
+                    <a href="briefs/hochreiter-1997-constant-error-carousel.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: The Constant Error Carousel in Long Short-Term Memory (Hochreiter &amp; Schmidhuber 1997)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-search="self-attention parallelization and recurrence elimination in sequence modeling (vaswani et al. 2017) dispensing with recurrent and convolutional operations entirely in favor of multi-head self-attention reduces sequential path length to o(1) and enables full sequence-parallel training. this does not mean that transformers store memories in hidden recurrent states; rather, they replace persistent internal memory with dynamic context-dependent routing across weights and input tokens. attention transformer self-attention parallelization multiheadattention multi-head attention pytorch">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Attention</span><span class="tag">Transformer</span><span class="tag">Self Attention</span></div>
+                </div>
+                <h3><a href="briefs/vaswani-2017-attention-is-all-you-need.html">Self-Attention Parallelization and Recurrence Elimination in Sequence Modeling (Vaswani et al. 2017)</a></h3>
+                <p class="brief-desc">Dispensing with recurrent and convolutional operations entirely in favor of multi-head self-attention reduces sequential path length to O(1) and enables full sequence-parallel training.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean that Transformers store memories in hidden recurrent states; rather, they replace persistent internal memory with dynamic context-dependent routing across weights and input tokens.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/vaswani-2017-attention-is-all-you-need.html" class="card-btn" aria-label="Read Brief: Self-Attention Parallelization and Recurrence Elimination in Sequence Modeling (Vaswani et al. 2017)">Read Brief</a>
+                    <a href="briefs/vaswani-2017-attention-is-all-you-need.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Self-Attention Parallelization and Recurrence Elimination in Sequence Modeling (Vaswani et al. 2017)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-search="u-shaped positional retrieval degradation in long context windows (liu et al. 2024) language models exhibit a pronounced u-shaped accuracy curve on multi-document question answering and key-value retrieval, performing highest when relevant information appears at the very beginning or end of the input context and degrading significantly when placed in the middle. this finding does not mean that long context windows are useless or that models cannot process long documents for summarization; rather, it refutes the assumption that expanding the maximum token horizon makes every token inside the window equally accessible. context-window lost-in-the-middle rag">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Context Window</span><span class="tag">Lost In The Middle</span><span class="tag">Rag</span></div>
+                </div>
+                <h3><a href="briefs/liu-2024-lost-in-the-middle-long-context.html">U-Shaped Positional Retrieval Degradation in Long Context Windows (Liu et al. 2024)</a></h3>
+                <p class="brief-desc">Language models exhibit a pronounced U-shaped accuracy curve on multi-document question answering and key-value retrieval, performing highest when relevant information appears at the very beginning or end of the input context and degrading significantly when placed in the middle.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This finding does not mean that long context windows are useless or that models cannot process long documents for summarization; rather, it refutes the assumption that expanding the maximum token horizon makes every token inside the window equally accessible.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/liu-2024-lost-in-the-middle-long-context.html" class="card-btn" aria-label="Read Brief: U-Shaped Positional Retrieval Degradation in Long Context Windows (Liu et al. 2024)">Read Brief</a>
+                    <a href="briefs/liu-2024-lost-in-the-middle-long-context.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: U-Shaped Positional Retrieval Degradation in Long Context Windows (Liu et al. 2024)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-search="fragility of approximate llm unlearning and impossibility of retrain equivalence (maini et al. 2024; shi et al. 2024; cooper et al. 2024; yu et al. 2025) standard benchmarks (tofu, muse) and theoretical analyses show that approximate gradient-based machine unlearning in large language models suppresses surface generation without reliably erasing latent parametric traces—and exact retrain equivalence becomes provably unattainable in multi-stage training pipelines. this evidence does not mean that machine unlearning research is futile or that output-level safety suppression has no value as one defense-in-depth layer. it does mean that regulators and enterprises cannot treat approximate post-hoc unlearning as a reliable substitute for upfront data minimization, differential privacy during training, and architectural separation of sensitive records from shared model weights. machine-unlearning gdpr privacy ai-governance">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Machine Unlearning</span><span class="tag">Gdpr</span><span class="tag">Privacy</span></div>
+                </div>
+                <h3><a href="briefs/cooper-2024-llm-unlearning-fragility.html">Fragility of Approximate LLM Unlearning and Impossibility of Retrain Equivalence (Maini et al. 2024; Shi et al. 2024; Cooper et al. 2024; Yu et al. 2025)</a></h3>
+                <p class="brief-desc">Standard benchmarks (TOFU, MUSE) and theoretical analyses show that approximate gradient-based machine unlearning in large language models suppresses surface generation without reliably erasing latent parametric traces—and exact retrain equivalence becomes provably unattainable in multi-stage training pipelines.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This evidence does not mean that machine unlearning research is futile or that output-level safety suppression has no value as one defense-in-depth layer. It does mean that regulators and enterprises cannot treat approximate post-hoc unlearning as a reliable substitute for upfront data minimization, differential privacy during training, and architectural separation of sensitive records from shared model weights.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/cooper-2024-llm-unlearning-fragility.html" class="card-btn" aria-label="Read Brief: Fragility of Approximate LLM Unlearning and Impossibility of Retrain Equivalence (Maini et al. 2024; Shi et al. 2024; Cooper et al. 2024; Yu et al. 2025)">Read Brief</a>
+                    <a href="briefs/cooper-2024-llm-unlearning-fragility.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Fragility of Approximate LLM Unlearning and Impossibility of Retrain Equivalence (Maini et al. 2024; Shi et al. 2024; Cooper et al. 2024; Yu et al. 2025)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+            </div>
+            <p id="aom-briefs-empty" class="empty-state" hidden>No briefs match that filter. Clear the search box to show all five syntheses.</p>
+        </div>
+    </section>
+
+    <section id="diagrams" class="content-section">
+        <div class="section-inner">
+            <h2 class="section-title">Architectural Diagrams Preview (Book 4)</h2>
+            <p class="section-intro">Four of the 16 bespoke monochrome technical diagrams bundled inside the print and EPUB editions of <em>The Architectures of Memory</em>.</p>
+            <div class="diagrams-grid">
+                
+        <figure class="diagram-card">
+            <picture>
+                <source srcset="../../assets/diagrams/fig-10-lost-in-the-middle.webp" type="image/webp">
+                <img src="../../assets/diagrams/fig-10-lost-in-the-middle.png" alt="Figure 10 — The Lost-in-the-Middle U-Curve: Long-context retrieval accuracy drops sharply when critical facts sit mid-window rather than at the opening or closing edges." width="1200" height="699" loading="lazy" class="diagram-img">
+            </picture>
+            <figcaption>
+                <strong>Figure 10 — The Lost-in-the-Middle U-Curve</strong>
+                <span>Long-context retrieval accuracy drops sharply when critical facts sit mid-window rather than at the opening or closing edges.</span>
+            </figcaption>
+        </figure>
+        
+        <figure class="diagram-card">
+            <picture>
+                <source srcset="../../assets/diagrams/fig-11-kv-cache-wall.webp" type="image/webp">
+                <img src="../../assets/diagrams/fig-11-kv-cache-wall.png" alt="Figure 11 — The KV-Cache Memory Wall: Inference memory scales linearly with sequence length and batch size, forcing architectural paging and key-value compression." width="1200" height="699" loading="lazy" class="diagram-img">
+            </picture>
+            <figcaption>
+                <strong>Figure 11 — The KV-Cache Memory Wall</strong>
+                <span>Inference memory scales linearly with sequence length and batch size, forcing architectural paging and key-value compression.</span>
+            </figcaption>
+        </figure>
+        
+        <figure class="diagram-card">
+            <picture>
+                <source srcset="../../assets/diagrams/fig-12-agent-memory-taxonomy.webp" type="image/webp">
+                <img src="../../assets/diagrams/fig-12-agent-memory-taxonomy.png" alt="Figure 12 — Agent Memory Engineering Taxonomy: Separating working context from episodic, semantic, and procedural stores prevents silent drift in multi-step AI systems." width="1200" height="699" loading="lazy" class="diagram-img">
+            </picture>
+            <figcaption>
+                <strong>Figure 12 — Agent Memory Engineering Taxonomy</strong>
+                <span>Separating working context from episodic, semantic, and procedural stores prevents silent drift in multi-step AI systems.</span>
+            </figcaption>
+        </figure>
+        
+        <figure class="diagram-card">
+            <picture>
+                <source srcset="../../assets/diagrams/fig-13-mamba-vs-attention.webp" type="image/webp">
+                <img src="../../assets/diagrams/fig-13-mamba-vs-attention.png" alt="Figure 13 — Selective State Space vs. Quadratic Attention: Comparing fixed-state compression against full random-access attention across latency, recall fidelity, and sequence horizon." width="1200" height="699" loading="lazy" class="diagram-img">
+            </picture>
+            <figcaption>
+                <strong>Figure 13 — Selective State Space vs. Quadratic Attention</strong>
+                <span>Comparing fixed-state compression against full random-access attention across latency, recall fidelity, and sequence horizon.</span>
+            </figcaption>
+        </figure>
+        
+            </div>
+        </div>
+    </section>
+
+    <section id="method" class="content-section content-section-alt">
+        <div class="section-inner">
+            <h2 class="section-title">Three Lenses That Must Not Collapse</h2>
+            <p class="section-intro">Every chapter across all five volumes holds three distinct registers in tension without collapsing engineering into metaphor or philosophy into hype.</p>
+            <div class="method-stack"><details class="method-item" name="aom-lenses" open><summary>1. Technical — Mathematical Derivations &amp; Primary Benchmarks</summary><p>Every architectural claim is anchored in primary literature: vanishing-gradient proofs, LSTM constant error carousels, scaled dot-product attention, KV-cache memory walls, and machine-unlearning bounds.</p></details><details class="method-item" name="aom-lenses"><summary>2. Organizational — Institutional Memory, Documentation Rot &amp; Governance</summary><p>Shows how corporate runbooks, team handoffs, post-reorg amnesia, and NIST AI risk-management frameworks obey the exact same retention-versus-capacity constraints as neural networks.</p></details><details class="method-item" name="aom-lenses"><summary>3. Philosophical — Identity, Duration &amp; The Ethics of Forgetting</summary><p>Examines when retrieval mimics understanding, what persistence owes to testimony, and why selective forgetting is the structural precondition for agency.</p></details></div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>Realized Press · R. Torrealba · Primary-Source Verified Nonfiction · Zero Cookies · Zero Tracking</p>
+</footer>
+
+<script>
+(() => {
+    const input = document.getElementById("aom-brief-search");
+    const cards = Array.from(document.querySelectorAll("#aom-briefs-grid .brief-card-wrap"));
+    const statusEl = document.getElementById("aom-brief-count");
+    const emptyEl = document.getElementById("aom-briefs-empty");
+    if (!input) return;
+    input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        for (const card of cards) {
+            const show = !q || (card.dataset.search || "").includes(q);
+            card.hidden = !show;
+            if (show) visible += 1;
+        }
+        if (emptyEl) emptyEl.hidden = visible > 0;
+        if (statusEl) statusEl.textContent = `Showing ${visible} of ${cards.length} verified briefs`;
+    });
+})();
+</script>
+</body>
+</html>
