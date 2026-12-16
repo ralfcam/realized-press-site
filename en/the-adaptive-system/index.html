@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Adaptive System | Realized Press — 21 Public Evidence Briefs</title>
+    <meta name="description" content="Eleven laws of decision, flow, and control across human teams and AI agents—backed by 21 free primary-source Evidence Briefs and zero retracted citations.">
+    <link rel="canonical" href="https://ralfcam.github.io/realized-press-site/en/the-adaptive-system/">
+    <link rel="icon" type="image/png" href="../../assets/favicon-192.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Adaptive System | Realized Press">
+    <meta property="og:description" content="Eleven Laws of Decision, Flow, and Control Across Human Teams and AI Agents — Explore all 21 Verified Evidence Briefs.">
+    <meta property="og:url" content="https://ralfcam.github.io/realized-press-site/en/the-adaptive-system/">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "The Adaptive System", "alternateName": "Eleven Laws of Decision, Flow, and Control Across Human Teams and AI Agents", "inLanguage": "en", "url": "https://ralfcam.github.io/realized-press-site/en/the-adaptive-system/", "author": {"@type": "Person", "name": "R. Torrealba"}, "publisher": {"@type": "Organization", "name": "Realized Press"}, "description": "Twelve braided chapters and 21 primary-source Evidence Briefs unifying judgment noise, queueing congestion, modular team boundaries, and agentic AI reliability."}</script>
+    <style>
+        :root {
+            --slate: #0f172a;
+            --gold: #d97706;
+            --gold-bright: #f59e0b;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --text: #1f2937;
+            --muted: #4b5563;
+            --border: #e5e7eb;
+            --max-w: 1120px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; min-block-size: 100dvh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--ivory); line-height: 1.6; }
+        .visually-hidden:where(:not(:focus-within, :active)) { position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important; }
+        .skip-link:focus-visible { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 200; background: var(--slate); color: #ffffff; padding: 0.7rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 600; outline: 3px solid var(--gold); }
+        :where(a:any-link, button, input, summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+        .site-header { background: var(--slate); color: #f9fafb; border-bottom: 2px solid var(--gold); }
+        .header-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
+        .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff; font-weight: 700; letter-spacing: 0.04em; font-size: 0.92rem; }
+        .brand-seal { border-radius: 50%; border: 1px solid var(--gold); }
+        .primary-nav ul { display: flex; flex-wrap: wrap; list-style: none; gap: 1rem; margin: 0; padding: 0; font-size: 0.86rem; }
+        .primary-nav a { color: #e5e7eb; text-decoration: none; font-weight: 500; }
+        .primary-nav a:hover { color: #fbbf24; }
+        .hero { background: linear-gradient(155deg, #090e1a 0%, #0f172a 58%, #1e293b 100%); color: #f9fafb; padding: clamp(2.5rem, 6vw, 4.25rem) 1.25rem; }
+        .hero-inner { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 280px); gap: clamp(1.5rem, 4vw, 3.25rem); align-items: center; }
+        @media (max-width: 780px) { .hero-inner { grid-template-columns: 1fr; } }
+        .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fbbf24; margin: 0 0 0.55rem; }
+        .hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 1.45rem + 2.2vw, 3.05rem); line-height: 1.1; margin: 0 0 0.65rem; color: #ffffff; }
+        .hero-subtitle { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); color: #fde68a; margin: 0 0 1.05rem; }
+        .hero-lead { color: #e5e7eb; font-size: 1rem; max-width: 58ch; margin: 0 0 1.45rem; }
+        .stats-row { display: flex; flex-wrap: wrap; gap: 0.9rem 1.75rem; list-style: none; padding: 0.95rem 0; margin: 0 0 1.45rem; border-top: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+        .stat-val { display: block; font-size: 1.2rem; font-weight: 800; color: #fbbf24; }
+        .stat-lbl { font-size: 0.76rem; color: #cbd5e1; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .btn-gold, .btn-outline { display: inline-flex; align-items: center; justify-content: center; min-block-size: 46px; padding: 0.72rem 1.3rem; border-radius: 7px; font-weight: 700; font-size: 0.92rem; text-decoration: none; border: 2px solid transparent; }
+        .btn-gold { background: var(--gold); color: #111827; }
+        .btn-gold:hover { background: var(--gold-bright); }
+        .btn-outline { background: transparent; color: #f9fafb; border-color: rgba(251, 191, 36, 0.7); }
+        .btn-outline:hover { background: rgba(251, 191, 36, 0.14); }
+        .hero-plaque { aspect-ratio: 2 / 3; border-radius: 10px; border: 2px solid rgba(251, 191, 36, 0.55); background: radial-gradient(circle at top right, rgba(217, 119, 6, 0.25), #090e1a 72%); box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.65); padding: 1.65rem 1.45rem; display: flex; flex-direction: column; justify-content: space-between; }
+        .hero-plaque-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fbbf24; }
+        .hero-plaque-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.85rem; line-height: 1.15; color: #ffffff; margin: 0.4rem 0; }
+        .hero-plaque-sub { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 0.92rem; color: #fde68a; margin: 0; }
+        .hero-plaque-meta { border-top: 1px solid rgba(251, 191, 36, 0.35); padding-top: 0.8rem; font-size: 0.78rem; color: #cbd5e1; }
+        .buy-strip { background: #ffffff; border-bottom: 1px solid var(--border); padding: 1.4rem 1.25rem; }
+        .section-inner { max-width: var(--max-w); margin: 0 auto; }
+        .buy-strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+        .buy-heading { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+        .buy-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+        .buy-btn { display: inline-flex; align-items: center; gap: 0.6rem; min-block-size: 44px; padding: 0.55rem 1rem; border-radius: 7px; border: 1px solid #d1d5db; background: #f9fafb; color: var(--slate); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+        .buy-btn-upcoming { background: #fffbeb; border-color: rgba(217, 119, 6, 0.45); }
+        .buy-price { background: rgba(217, 119, 6, 0.16); color: #92400e; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 700; font-size: 0.82rem; }
+        .content-section { padding: clamp(2.25rem, 5vw, 3.5rem) 1.25rem; }
+        .content-section-alt { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .section-title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem); color: var(--slate); margin: 0 0 0.5rem; }
+        .section-intro { color: var(--muted); max-width: 68ch; margin: 0 0 1.5rem; }
+        .compendium-cta { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; background: var(--slate); color: #f9fafb; border-left: 5px solid var(--gold); border-radius: 9px; padding: 1.35rem 1.6rem; margin-bottom: 1.5rem; }
+        .compendium-cta h3 { margin: 0 0 0.3rem; font-size: 1.12rem; color: #fbbf24; }
+        .compendium-cta p { margin: 0; font-size: 0.92rem; color: #e5e7eb; max-width: 62ch; }
+        .explorer-controls { background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 1.4rem; display: flex; flex-direction: column; gap: 0.85rem; }
+        .search-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.8rem; }
+        .search-field { flex: 1 1 280px; display: flex; flex-direction: column; gap: 0.3rem; }
+        .search-field label { font-size: 0.82rem; font-weight: 700; color: var(--slate); }
+        .search-field input { min-block-size: 42px; padding: 0.5rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; background: #f8fafc; }
+        .result-status { font-size: 0.84rem; font-weight: 600; color: var(--muted); margin: 0; }
+        .chips-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .filter-chip { min-block-size: 36px; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--slate); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+        .filter-chip.is-active { background: var(--slate); color: #ffffff; border-color: var(--slate); }
+        .briefs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.15rem; }
+        .brief-card-wrap { container-type: inline-size; }
+        .brief-card { height: 100%; display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 1.2rem 1.25rem; }
+        .brief-card-top { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; margin-bottom: 0.65rem; }
+        .grade-pill { font-size: 0.72rem; font-weight: 700; background: #dcfce7; color: #166534; padding: 0.18rem 0.55rem; border-radius: 999px; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .tag { font-size: 0.7rem; font-weight: 600; background: #f1f5f9; color: #334155; padding: 0.14rem 0.45rem; border-radius: 4px; }
+        .brief-card h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; margin: 0 0 0.5rem; line-height: 1.32; }
+        .brief-card h3 a { color: var(--slate); text-decoration: none; }
+        .brief-card h3 a:hover { color: var(--gold-deep); text-decoration: underline; }
+        .brief-desc { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.75rem; flex: 1; }
+        .brief-boundary { background: #fef2f2; border-left: 3px solid #dc2626; border-radius: 4px; padding: 0.45rem 0.65rem; margin-bottom: 0.85rem; font-size: 0.82rem; }
+        .brief-boundary summary { font-weight: 700; color: #991b1b; cursor: pointer; }
+        .brief-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+        .card-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 38px; padding: 0.42rem 0.85rem; border-radius: 6px; font-size: 0.82rem; font-weight: 700; text-decoration: none; background: #f3f4f6; color: var(--slate); border: 1px solid #d1d5db; }
+        .card-btn:hover { border-color: var(--gold); background: #fffbeb; }
+        .card-btn-pdf { background: var(--slate); color: #ffffff; border-color: var(--slate); }
+        .method-stack { display: flex; flex-direction: column; gap: 0.75rem; max-width: 78ch; }
+        .method-item { background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 7px; padding: 0.9rem 1.15rem; }
+        .method-item summary { font-weight: 700; color: var(--slate); cursor: pointer; }
+        .method-item p { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.94rem; }
+        .empty-state { text-align: center; color: var(--muted); font-weight: 600; padding: 1.5rem; }
+        .site-footer { background: var(--slate); color: #cbd5e1; padding: 2rem 1.25rem; text-align: center; font-size: 0.84rem; border-top: 2px solid var(--gold); }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="../index.html" class="brand">
+            <img src="../../assets/favicon-192.png" alt="Realized Press monogram seal" width="40" height="40" class="brand-seal">
+            <span>REALIZED PRESS</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+            <ul>
+                <li><a href="../index.html">← Parenthood: The Atlas</a></li>
+                <li><a href="../architectures-of-memory/index.html">The Architectures of Memory</a></li>
+                <li><a href="#briefs">21 Public Briefs</a></li>
+                <li><a href="#method">Three Lenses</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <p class="eyebrow">Realized Press · Series #3 · In Active Drafting (Part I Complete)</p>
+                <h1 id="main-heading" tabindex="-1">The Adaptive System</h1>
+                <p class="hero-subtitle">Eleven Laws of Decision, Flow, and Control Across Human Teams and AI Agents</p>
+                <p class="hero-lead">Why smart teams slow down, promote the wrong builders, and trip over AI agents running classic coordination bugs at machine speed—audited across 44 peer-reviewed works and 21 primary-source Evidence Briefs.</p>
+                <ul class="stats-row">
+                    <li><span class="stat-val">12 Chapters</span><span class="stat-lbl">4 Parts · Part I Complete</span></li>
+                    <li><span class="stat-val">21 Evidence Briefs</span><span class="stat-lbl">7 Mechanics · 7 Topology · 7 Stewardship</span></li>
+                    <li><span class="stat-val">44 Primary Sources</span><span class="stat-lbl">Zero Retracted Citations</span></li>
+                </ul>
+                <div class="hero-actions">
+                    <a href="briefs/the-adaptive-system-en-evidence-briefs-compendium.pdf" class="btn-gold" download>Free 21-Brief Compendium PDF</a>
+                    <a href="#briefs" class="btn-outline">Explore All 21 Briefs ↓</a>
+                </div>
+            </div>
+            <div class="hero-plaque" aria-label="The Adaptive System monograph preview card">
+                <span class="hero-plaque-kicker">Realized Press · R. Torrealba</span>
+                <div>
+                    <h2 class="hero-plaque-title">The Adaptive System</h2>
+                    <p class="hero-plaque-sub">Eleven Laws of Decision, Flow, and Control Across Human Teams and AI Agents</p>
+                </div>
+                <div class="hero-plaque-meta">Wide Day-1 Planned Release · Print, eBook &amp; Audio · 21 Verified Briefs</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="editions" class="buy-strip">
+        <div class="section-inner buy-strip-inner">
+            <h2 class="buy-heading">Planned Wide Day-1 Formats (Non-Exclusive)</h2>
+            <div class="buy-row"><span class="buy-btn buy-btn-upcoming"><span class="buy-fmt">Kindle eBook (Wide Day-1)</span><span class="buy-price">$9.99 · In Drafting</span></span><span class="buy-btn buy-btn-upcoming"><span class="buy-fmt">Paperback 6&quot;×9&quot; (Wide)</span><span class="buy-price">$19.99 · In Drafting</span></span><span class="buy-btn buy-btn-upcoming"><span class="buy-fmt">Hardcover Case Laminate</span><span class="buy-price">$29.99 · In Drafting</span></span></div>
+        </div>
+    </section>
+
+    <section id="briefs" class="content-section content-section-alt">
+        <div class="section-inner">
+            <h2 class="section-title">All Twenty-One Public Evidence Briefs</h2>
+            <p class="section-intro">Every empirical theorem, econometric audit, and agentic benchmark powering the twelve chapters—balanced evenly across Mechanics, Topology, and Stewardship, with explicit boundaries stating what each paper does not prove.</p>
+            <div class="compendium-cta">
+                <div>
+                    <h3>Complete 21-Brief Public Compendium</h3>
+                    <p>Download all 21 primary-source Evidence Briefs—from Grove (2000), Haynes (2009), Kingman (1961), and Benson (2019) to recent multi-agent reliability and reward-hacking proofs—in one free print-ready A4 PDF.</p>
+                </div>
+                <a href="briefs/the-adaptive-system-en-evidence-briefs-compendium.pdf" class="btn-gold" download>Download 21-Brief PDF</a>
+            </div>
+            <search class="explorer-controls">
+                <div class="search-row">
+                    <div class="search-field">
+                        <label for="adaptive-brief-search">Filter 21 briefs by law, author, or domain</label>
+                        <input id="adaptive-brief-search" type="search" placeholder="e.g., checklist, Kingman, Conway, Dunning-Kruger, tau-bench, reward hacking…">
+                    </div>
+                    <p id="adaptive-brief-count" class="result-status" aria-live="polite">Showing 21 of 21 verified briefs</p>
+                </div>
+                <div class="chips-row" role="group" aria-label="Filter by analytical lens">
+                    <button type="button" class="filter-chip is-active" data-lens="all" aria-pressed="true">All Lenses (21)</button>
+                    <button type="button" class="filter-chip" data-lens="mechanics" aria-pressed="false">Mechanics (7)</button>
+                    <button type="button" class="filter-chip" data-lens="topology" aria-pressed="false">Topology (7)</button>
+                    <button type="button" class="filter-chip" data-lens="stewardship" aria-pressed="false">Stewardship (7)</button>
+                </div>
+            </search>
+            <div id="adaptive-briefs-grid" class="briefs-grid">
+                
+        <div class="brief-card-wrap" data-lens="topology" data-search="empirical econometric proof of the peter principle (benson, li &amp; shue 2019; kozlowski 2018) microdata across 38,843 workers in 214 firms establish that top individual sales performers are 14.1 percentage points more likely to be promoted yet cut subsequent subordinate sales output by ~7.5%. topology this does not mean technical experts make poor leaders universally; it prohibits treating solo output metrics as automatic proxies for coordination or orchestration competence—both in human orgs and multi-model ai routing. peter-principle dual-career-ladder econometrics incentives">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Topology</span><span class="tag">Peter Principle</span><span class="tag">Dual Career Ladder</span></div>
+                </div>
+                <h3><a href="briefs/benson-2019-peter-principle-qje.html">Empirical Econometric Proof of the Peter Principle (Benson, Li &amp; Shue 2019; Kozlowski 2018)</a></h3>
+                <p class="brief-desc">Microdata across 38,843 workers in 214 firms establish that top individual sales performers are 14.1 percentage points more likely to be promoted yet cut subsequent subordinate sales output by ~7.5%.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean technical experts make poor leaders universally; it prohibits treating solo output metrics as automatic proxies for coordination or orchestration competence—both in human orgs and multi-model AI routing.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/benson-2019-peter-principle-qje.html" class="card-btn" aria-label="Read Brief: Empirical Econometric Proof of the Peter Principle (Benson, Li &amp; Shue 2019; Kozlowski 2018)">Read Brief</a>
+                    <a href="briefs/benson-2019-peter-principle-qje.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Empirical Econometric Proof of the Peter Principle (Benson, Li &amp; Shue 2019; Kozlowski 2018)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="topology" data-search="goodhart/campbell metric corruption and paired stability guardrails (campbell 1979/2011; propper et al. 2010; amaro et al. 2024) quasi-experimental hospital wait-time audits show strict single-threshold targets invite operational gaming without improving quality, supporting paired throughput-stability metrics. topology this does not mean organizations should discard quantitative metrics or rely solely on vague intuition; unmeasured processes drift silently while paired counter-metrics expose trade-offs clearly. goodharts-law campbells-law paired-metrics dora kpi-gaming">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Topology</span><span class="tag">Goodharts Law</span><span class="tag">Campbells Law</span></div>
+                </div>
+                <h3><a href="briefs/campbell-1979-dora-paired-metrics.html">Goodhart/Campbell Metric Corruption and Paired Stability Guardrails (Campbell 1979/2011; Propper et al. 2010; Amaro et al. 2024)</a></h3>
+                <p class="brief-desc">Quasi-experimental hospital wait-time audits show strict single-threshold targets invite operational gaming without improving quality, supporting paired throughput-stability metrics.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean organizations should discard quantitative metrics or rely solely on vague intuition; unmeasured processes drift silently while paired counter-metrics expose trade-offs clearly.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/campbell-1979-dora-paired-metrics.html" class="card-btn" aria-label="Read Brief: Goodhart/Campbell Metric Corruption and Paired Stability Guardrails (Campbell 1979/2011; Propper et al. 2010; Amaro et al. 2024)">Read Brief</a>
+                    <a href="briefs/campbell-1979-dora-paired-metrics.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Goodhart/Campbell Metric Corruption and Paired Stability Guardrails (Campbell 1979/2011; Propper et al. 2010; Amaro et al. 2024)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="topology" data-search="empirical taxonomy of multi-agent llm system failures (cemri et al. 2025; yao et al. 2024) analysis of 1,600+ annotated multi-agent execution traces across seven frameworks suggests coordination breakdown, specification drift, and weak verification drive most system failures rather than base model syntax alone. topology this does not mean multi-agent decomposition fails when properly scoped; isolating read/write state, keeping team size bounded, and verifying outputs deterministically captures parallelism without conversational drift. multi-agent-ai coordination-failure mast-taxonomy brooks-law">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">Moderate</span>
+                    <div class="tag-row"><span class="tag">Topology</span><span class="tag">Multi Agent Ai</span><span class="tag">Coordination Failure</span></div>
+                </div>
+                <h3><a href="briefs/cemri-2025-multi-agent-llm-failures.html">Empirical Taxonomy of Multi-Agent LLM System Failures (Cemri et al. 2025; Yao et al. 2024)</a></h3>
+                <p class="brief-desc">Analysis of 1,600+ annotated multi-agent execution traces across seven frameworks suggests coordination breakdown, specification drift, and weak verification drive most system failures rather than base model syntax alone.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean multi-agent decomposition fails when properly scoped; isolating read/write state, keeping team size bounded, and verifying outputs deterministically captures parallelism without conversational drift.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/cemri-2025-multi-agent-llm-failures.html" class="card-btn" aria-label="Read Brief: Empirical Taxonomy of Multi-Agent LLM System Failures (Cemri et al. 2025; Yao et al. 2024)">Read Brief</a>
+                    <a href="briefs/cemri-2025-multi-agent-llm-failures.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Empirical Taxonomy of Multi-Agent LLM System Failures (Cemri et al. 2025; Yao et al. 2024)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="mechanics" data-search="testing empirical power laws vs. heavy-tailed noise (clauset, shalizi &amp; newman 2009; holme 2019) maximum-likelihood and kolmogorov-smirnov tests prove that most empirical datasets labeled 80/20 power laws fit log-normal or stretched-exponential heavy tails rather than pure scale-free distributions. mechanics this does not mean management can safely ignore tail skewness or assume average initiatives drive equal value; it forbids claiming exact mathematical universality without formal tail tests. power-laws pareto-principle heavy-tails statistical-rigor">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Mechanics</span><span class="tag">Power Laws</span><span class="tag">Pareto Principle</span></div>
+                </div>
+                <h3><a href="briefs/clauset-2009-power-law-distributions.html">Testing Empirical Power Laws vs. Heavy-Tailed Noise (Clauset, Shalizi &amp; Newman 2009; Holme 2019)</a></h3>
+                <p class="brief-desc">Maximum-likelihood and Kolmogorov-Smirnov tests prove that most empirical datasets labeled 80/20 power laws fit log-normal or stretched-exponential heavy tails rather than pure scale-free distributions.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean management can safely ignore tail skewness or assume average initiatives drive equal value; it forbids claiming exact mathematical universality without formal tail tests.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/clauset-2009-power-law-distributions.html" class="card-btn" aria-label="Read Brief: Testing Empirical Power Laws vs. Heavy-Tailed Noise (Clauset, Shalizi &amp; Newman 2009; Holme 2019)">Read Brief</a>
+                    <a href="briefs/clauset-2009-power-law-distributions.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Testing Empirical Power Laws vs. Heavy-Tailed Noise (Clauset, Shalizi &amp; Newman 2009; Holme 2019)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="stewardship" data-search="psychological safety, team bounds, and error reporting (edmondson 1999; kozlowski 2018) hospital field studies show teams with high psychological safety catch and report more operational errors and learn faster, while coordination degrades once unit boundaries outgrow small-squad limits. stewardship this does not mean psychological safety asks leaders to excuse sloppy engineering or abandon accountability; safety applies to candid error reporting and hard truth-telling, paired directly with high operational standards. psychological-safety team-size escalation stewardship">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Stewardship</span><span class="tag">Psychological Safety</span><span class="tag">Team Size</span></div>
+                </div>
+                <h3><a href="briefs/edmondson-1999-psychological-safety.html">Psychological Safety, Team Bounds, and Error Reporting (Edmondson 1999; Kozlowski 2018)</a></h3>
+                <p class="brief-desc">Hospital field studies show teams with high psychological safety catch and report more operational errors and learn faster, while coordination degrades once unit boundaries outgrow small-squad limits.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean psychological safety asks leaders to excuse sloppy engineering or abandon accountability; safety applies to candid error reporting and hard truth-telling, paired directly with high operational standards.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/edmondson-1999-psychological-safety.html" class="card-btn" aria-label="Read Brief: Psychological Safety, Team Bounds, and Error Reporting (Edmondson 1999; Kozlowski 2018)">Read Brief</a>
+                    <a href="briefs/edmondson-1999-psychological-safety.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Psychological Safety, Team Bounds, and Error Reporting (Edmondson 1999; Kozlowski 2018)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="mechanics" data-search="the planning fallacy and cost overruns across 258 projects (flyvbjerg et al. 2002; buehler et al. 2010) econometric analysis of 258 infrastructure megaprojects shows costs were underestimated in roughly 9 out of 10 projects across 70 years with zero historical learning improvement, requiring outside-view reference-class baselines. mechanics this does not mean rigorous reference-class forecasting removes execution risk or guarantees lower cost; it yields honest probability bands so budgets and step caps reflect reality before commitment. planning-fallacy reference-class-forecasting optimism-bias forecasting">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Mechanics</span><span class="tag">Planning Fallacy</span><span class="tag">Reference Class Forecasting</span></div>
+                </div>
+                <h3><a href="briefs/flyvbjerg-2002-planning-fallacy.html">The Planning Fallacy and Cost Overruns Across 258 Projects (Flyvbjerg et al. 2002; Buehler et al. 2010)</a></h3>
+                <p class="brief-desc">Econometric analysis of 258 infrastructure megaprojects shows costs were underestimated in roughly 9 out of 10 projects across 70 years with zero historical learning improvement, requiring outside-view reference-class baselines.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean rigorous reference-class forecasting removes execution risk or guarantees lower cost; it yields honest probability bands so budgets and step caps reflect reality before commitment.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/flyvbjerg-2002-planning-fallacy.html" class="card-btn" aria-label="Read Brief: The Planning Fallacy and Cost Overruns Across 258 Projects (Flyvbjerg et al. 2002; Buehler et al. 2010)">Read Brief</a>
+                    <a href="briefs/flyvbjerg-2002-planning-fallacy.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: The Planning Fallacy and Cost Overruns Across 258 Projects (Flyvbjerg et al. 2002; Buehler et al. 2010)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="mechanics" data-search="statistical artifacts in the classic dunning-kruger effect (nuhfer et al. 2016; gignac &amp; zajenkowski 2020) monte carlo random-noise proofs and psychometric testing (n = 929) show the dramatic quartile dunning-kruger asymmetry largely arises from measurement noise, regression to the mean, and score boundaries. mechanics this does not mean self-assessment is accurate or that teams are well calibrated; across human organizations and ai models alike, general overconfidence remains common—just not confined cleanly to low performers. dunning-kruger psychometrics statistical-artifact metacognition">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Mechanics</span><span class="tag">Dunning Kruger</span><span class="tag">Psychometrics</span></div>
+                </div>
+                <h3><a href="briefs/gignac-2020-dunning-kruger-artifact.html">Statistical Artifacts in the Classic Dunning-Kruger Effect (Nuhfer et al. 2016; Gignac &amp; Zajenkowski 2020)</a></h3>
+                <p class="brief-desc">Monte Carlo random-noise proofs and psychometric testing (N = 929) show the dramatic quartile Dunning-Kruger asymmetry largely arises from measurement noise, regression to the mean, and score boundaries.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean self-assessment is accurate or that teams are well calibrated; across human organizations and AI models alike, general overconfidence remains common—just not confined cleanly to low performers.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/gignac-2020-dunning-kruger-artifact.html" class="card-btn" aria-label="Read Brief: Statistical Artifacts in the Classic Dunning-Kruger Effect (Nuhfer et al. 2016; Gignac &amp; Zajenkowski 2020)">Read Brief</a>
+                    <a href="briefs/gignac-2020-dunning-kruger-artifact.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Statistical Artifacts in the Classic Dunning-Kruger Effect (Nuhfer et al. 2016; Gignac &amp; Zajenkowski 2020)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="mechanics" data-search="surgical safety checklists and process noise reduction (haynes et al. 2009; bergs et al. 2014) an eight-hospital clinical trial shows a 19-item oral safety checklist lowered major inpatient complications from 11.0% to 7.0% and mortality from 1.5% to 0.8%, bounded by systematic reviews showing compliance fidelity drives gains. mechanics this does not mean dropping an uncalibrated form onto an overloaded human team or ai workflow automatically cuts errors without training, psychological safety, and enforceable verification hooks. checklists decision-hygiene patient-safety noise-reduction">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Mechanics</span><span class="tag">Checklists</span><span class="tag">Decision Hygiene</span></div>
+                </div>
+                <h3><a href="briefs/haynes-2009-surgical-checklist.html">Surgical Safety Checklists and Process Noise Reduction (Haynes et al. 2009; Bergs et al. 2014)</a></h3>
+                <p class="brief-desc">An eight-hospital clinical trial shows a 19-item oral safety checklist lowered major inpatient complications from 11.0% to 7.0% and mortality from 1.5% to 0.8%, bounded by systematic reviews showing compliance fidelity drives gains.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean dropping an uncalibrated form onto an overloaded human team or AI workflow automatically cuts errors without training, psychological safety, and enforceable verification hooks.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/haynes-2009-surgical-checklist.html" class="card-btn" aria-label="Read Brief: Surgical Safety Checklists and Process Noise Reduction (Haynes et al. 2009; Bergs et al. 2014)">Read Brief</a>
+                    <a href="briefs/haynes-2009-surgical-checklist.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Surgical Safety Checklists and Process Noise Reduction (Haynes et al. 2009; Bergs et al. 2014)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="topology" data-search="endorsement-mediated default choice architecture (jachimowicz et al. 2019; chernev et al. 2015) a 58-study meta-analysis establishes a large pooled default effect (d = 0.68, 27.24% shift) driven primarily by perceived institutional endorsement and status-quo endowment rather than cognitive laziness. topology this does not mean dark-pattern defaults work indefinitely; hiding costs behind manipulative defaults erodes institutional trust and triggers regulatory or user backlash. defaults choice-architecture endorsement endowment">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Topology</span><span class="tag">Defaults</span><span class="tag">Choice Architecture</span></div>
+                </div>
+                <h3><a href="briefs/jachimowicz-2019-default-effects.html">Endorsement-Mediated Default Choice Architecture (Jachimowicz et al. 2019; Chernev et al. 2015)</a></h3>
+                <p class="brief-desc">A 58-study meta-analysis establishes a large pooled default effect (d = 0.68, 27.24% shift) driven primarily by perceived institutional endorsement and status-quo endowment rather than cognitive laziness.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean dark-pattern defaults work indefinitely; hiding costs behind manipulative defaults erodes institutional trust and triggers regulatory or user backlash.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/jachimowicz-2019-default-effects.html" class="card-btn" aria-label="Read Brief: Endorsement-Mediated Default Choice Architecture (Jachimowicz et al. 2019; Chernev et al. 2015)">Read Brief</a>
+                    <a href="briefs/jachimowicz-2019-default-effects.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Endorsement-Mediated Default Choice Architecture (Jachimowicz et al. 2019; Chernev et al. 2015)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="stewardship" data-search="llm calibration bounds and human-feedback sycophancy (kadavath et al. 2022; sharma et al. 2023) evaluations across large language models suggest internal truth probabilities scale meaningfully on structured self-checks yet rlhf-tuned assistants frequently abandon true beliefs under user sycophancy pressure. stewardship this does not mean model confidence scores can be ignored or trusted naively; it forbids treating an assistant&#x27;s fluent agreement—or a solo model&#x27;s self-grade—as independent verification. llm-calibration sycophancy overconfidence adversarial-review">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">Moderate</span>
+                    <div class="tag-row"><span class="tag">Stewardship</span><span class="tag">Llm Calibration</span><span class="tag">Sycophancy</span></div>
+                </div>
+                <h3><a href="briefs/kadavath-2022-sharma-2023-llm-calibration-sycophancy.html">LLM Calibration Bounds and Human-Feedback Sycophancy (Kadavath et al. 2022; Sharma et al. 2023)</a></h3>
+                <p class="brief-desc">Evaluations across large language models suggest internal truth probabilities scale meaningfully on structured self-checks yet RLHF-tuned assistants frequently abandon true beliefs under user sycophancy pressure.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean model confidence scores can be ignored or trusted naively; it forbids treating an assistant&#x27;s fluent agreement—or a solo model&#x27;s self-grade—as independent verification.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/kadavath-2022-sharma-2023-llm-calibration-sycophancy.html" class="card-btn" aria-label="Read Brief: LLM Calibration Bounds and Human-Feedback Sycophancy (Kadavath et al. 2022; Sharma et al. 2023)">Read Brief</a>
+                    <a href="briefs/kadavath-2022-sharma-2023-llm-calibration-sycophancy.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: LLM Calibration Bounds and Human-Feedback Sycophancy (Kadavath et al. 2022; Sharma et al. 2023)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="stewardship" data-search="mechanical aggregation vs. expert judgment noise (grove et al. 2000; sleeman &amp; gilhooly 2023) a 136-study meta-analysis proves structured mechanical rules equal or outperform unstructured expert intuition in ~94% of clinical and organizational prediction tasks by stripping random human judgment noise. stewardship this does not mean senior practitioners can be replaced by blind automation; human stewards remain essential to define valid criteria, spot structural regime breaks, and arbitrate value trade-offs. decision-hygiene mechanical-prediction noise judgment">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Stewardship</span><span class="tag">Decision Hygiene</span><span class="tag">Mechanical Prediction</span></div>
+                </div>
+                <h3><a href="briefs/kahneman-2021-grove-2000-decision-hygiene.html">Mechanical Aggregation vs. Expert Judgment Noise (Grove et al. 2000; Sleeman &amp; Gilhooly 2023)</a></h3>
+                <p class="brief-desc">A 136-study meta-analysis proves structured mechanical rules equal or outperform unstructured expert intuition in ~94% of clinical and organizational prediction tasks by stripping random human judgment noise.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean senior practitioners can be replaced by blind automation; human stewards remain essential to define valid criteria, spot structural regime breaks, and arbitrate value trade-offs.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/kahneman-2021-grove-2000-decision-hygiene.html" class="card-btn" aria-label="Read Brief: Mechanical Aggregation vs. Expert Judgment Noise (Grove et al. 2000; Sleeman &amp; Gilhooly 2023)">Read Brief</a>
+                    <a href="briefs/kahneman-2021-grove-2000-decision-hygiene.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Mechanical Aggregation vs. Expert Judgment Noise (Grove et al. 2000; Sleeman &amp; Gilhooly 2023)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="topology" data-search="industrial online experimentation failure rates and fat-tailed a/b gains (kohavi et al. 2013; azevedo et al. 2020) large-scale enterprise a/b platforms establish that only roughly 10% to 33% of evaluated product ideas yield statistically positive target gains, validating cheap experimentation over committee prediction. topology this does not mean teams should abandon foundational product architecture or test reckless safety changes; cheap experimentation handles uncertain hypothesis selection, not core ethical invariants. ab-testing experimentation heavy-tails eval-harnesses">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Topology</span><span class="tag">Ab Testing</span><span class="tag">Experimentation</span></div>
+                </div>
+                <h3><a href="briefs/kohavi-2013-thomke-2020-online-experimentation.html">Industrial Online Experimentation Failure Rates and Fat-Tailed A/B Gains (Kohavi et al. 2013; Azevedo et al. 2020)</a></h3>
+                <p class="brief-desc">Large-scale enterprise A/B platforms establish that only roughly 10% to 33% of evaluated product ideas yield statistically positive target gains, validating cheap experimentation over committee prediction.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean teams should abandon foundational product architecture or test reckless safety changes; cheap experimentation handles uncertain hypothesis selection, not core ethical invariants.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/kohavi-2013-thomke-2020-online-experimentation.html" class="card-btn" aria-label="Read Brief: Industrial Online Experimentation Failure Rates and Fat-Tailed A/B Gains (Kohavi et al. 2013; Azevedo et al. 2020)">Read Brief</a>
+                    <a href="briefs/kohavi-2013-thomke-2020-online-experimentation.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Industrial Online Experimentation Failure Rates and Fat-Tailed A/B Gains (Kohavi et al. 2013; Azevedo et al. 2020)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="mechanics" data-search="queueing conservation and heavy-traffic congestion collapse (little 1961; kingman 1961) formal queueing proofs establish that wip equals arrival rate times wait time (l = lambda w) and expected wait delay diverges as rho / (1 - rho) approaches 100% scheduled utilization under arrival or service variance. mechanics this does not mean teams should coast idly; structural slack (~15%–25% headroom) is the mathematical cost of keeping total system lead time low when task variance exists. queueing-theory littles-law kingman-formula wip-limits">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Mechanics</span><span class="tag">Queueing Theory</span><span class="tag">Littles Law</span></div>
+                </div>
+                <h3><a href="briefs/little-1961-kingman-queueing-congestion.html">Queueing Conservation and Heavy-Traffic Congestion Collapse (Little 1961; Kingman 1961)</a></h3>
+                <p class="brief-desc">Formal queueing proofs establish that WIP equals arrival rate times wait time (L = lambda W) and expected wait delay diverges as rho / (1 - rho) approaches 100% scheduled utilization under arrival or service variance.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean teams should coast idly; structural slack (~15%–25% headroom) is the mathematical cost of keeping total system lead time low when task variance exists.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/little-1961-kingman-queueing-congestion.html" class="card-btn" aria-label="Read Brief: Queueing Conservation and Heavy-Traffic Congestion Collapse (Little 1961; Kingman 1961)">Read Brief</a>
+                    <a href="briefs/little-1961-kingman-queueing-congestion.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Queueing Conservation and Heavy-Traffic Congestion Collapse (Little 1961; Kingman 1961)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="topology" data-search="modular boundaries and the mirroring hypothesis (maccormack et al. 2006, 2012; colfer &amp; baldwin 2016) design structure matrix studies establish that loosely coupled architectures carry roughly sixfold lower propagation cost and match organizational team boundaries across 142 empirical comparisons. topology this does not mean splintering a small codebase into dozens of premature microservices or chatting subagent swarms automatically yields speed; badly drawn module seams multiply cross-boundary hops. conways-law brooks-law modularity mirroring-hypothesis">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Topology</span><span class="tag">Conways Law</span><span class="tag">Brooks Law</span></div>
+                </div>
+                <h3><a href="briefs/maccormack-2006-2012-mirroring-modularity.html">Modular Boundaries and the Mirroring Hypothesis (MacCormack et al. 2006, 2012; Colfer &amp; Baldwin 2016)</a></h3>
+                <p class="brief-desc">Design Structure Matrix studies establish that loosely coupled architectures carry roughly sixfold lower propagation cost and match organizational team boundaries across 142 empirical comparisons.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean splintering a small codebase into dozens of premature microservices or chatting subagent swarms automatically yields speed; badly drawn module seams multiply cross-boundary hops.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/maccormack-2006-2012-mirroring-modularity.html" class="card-btn" aria-label="Read Brief: Modular Boundaries and the Mirroring Hypothesis (MacCormack et al. 2006, 2012; Colfer &amp; Baldwin 2016)">Read Brief</a>
+                    <a href="briefs/maccormack-2006-2012-mirroring-modularity.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Modular Boundaries and the Mirroring Hypothesis (MacCormack et al. 2006, 2012; Colfer &amp; Baldwin 2016)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="stewardship" data-search="prospective hindsight and project pre-mortem error identification (mitchell, russo &amp; pennington 1989; gilmartin et al. 2019) controlled cognitive experiments establish that imagining an outcome as already certain boosts hypothesis generation by ~30%, operationalized in clinical and project brainwriting pre-mortems. stewardship this does not mean a single 30-minute pre-mortem replaces runtime observability, canary deploys, or post-incident post-mortems; it unlocks pre-commitment imagination only if acted upon. premortem prospective-hindsight risk-identification stewardship">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Stewardship</span><span class="tag">Premortem</span><span class="tag">Prospective Hindsight</span></div>
+                </div>
+                <h3><a href="briefs/mitchell-1989-klein-2007-premortem.html">Prospective Hindsight and Project Pre-Mortem Error Identification (Mitchell, Russo &amp; Pennington 1989; Gilmartin et al. 2019)</a></h3>
+                <p class="brief-desc">Controlled cognitive experiments establish that imagining an outcome as already certain boosts hypothesis generation by ~30%, operationalized in clinical and project brainwriting pre-mortems.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean a single 30-minute pre-mortem replaces runtime observability, Canary deploys, or post-incident post-mortems; it unlocks pre-commitment imagination only if acted upon.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/mitchell-1989-klein-2007-premortem.html" class="card-btn" aria-label="Read Brief: Prospective Hindsight and Project Pre-Mortem Error Identification (Mitchell, Russo &amp; Pennington 1989; Gilmartin et al. 2019)">Read Brief</a>
+                    <a href="briefs/mitchell-1989-klein-2007-premortem.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Prospective Hindsight and Project Pre-Mortem Error Identification (Mitchell, Russo &amp; Pennington 1989; Gilmartin et al. 2019)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="stewardship" data-search="lab speedups vs. real-repository ai developer bottlenecks (peng et al. 2023; becker et al. 2025) randomized trials show ai coding assistants accelerated isolated greenfield tasks by 55.8% yet slowed experienced open-source maintainers by 19% on mature repositories due to review, context, and verification overhead. stewardship this does not mean ai coding assistants fail to save time on unfamiliar syntax, scaffolding, or greenfield utilities; it prohibits assuming local generation speed equals net end-to-end engineering throughput without auditing review bottlenecks. ai-productivity developer-rct review-bottleneck stewardship">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">Moderate</span>
+                    <div class="tag-row"><span class="tag">Stewardship</span><span class="tag">Ai Productivity</span><span class="tag">Developer Rct</span></div>
+                </div>
+                <h3><a href="briefs/peng-2023-becker-2025-ai-dev-bottlenecks.html">Lab Speedups vs. Real-Repository AI Developer Bottlenecks (Peng et al. 2023; Becker et al. 2025)</a></h3>
+                <p class="brief-desc">Randomized trials show AI coding assistants accelerated isolated greenfield tasks by 55.8% yet slowed experienced open-source maintainers by 19% on mature repositories due to review, context, and verification overhead.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean AI coding assistants fail to save time on unfamiliar syntax, scaffolding, or greenfield utilities; it prohibits assuming local generation speed equals net end-to-end engineering throughput without auditing review bottlenecks.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/peng-2023-becker-2025-ai-dev-bottlenecks.html" class="card-btn" aria-label="Read Brief: Lab Speedups vs. Real-Repository AI Developer Bottlenecks (Peng et al. 2023; Becker et al. 2025)">Read Brief</a>
+                    <a href="briefs/peng-2023-becker-2025-ai-dev-bottlenecks.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Lab Speedups vs. Real-Repository AI Developer Bottlenecks (Peng et al. 2023; Becker et al. 2025)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="mechanics" data-search="bounded choice overload across experimental conditions (scheibehenne et al. 2010; chernev et al. 2015) meta-analyses across 63 experimental conditions establish a near-zero mean choice-overload effect (d = 0.02), showing assortment paralysis occurs primarily when menus lack categorization and users lack prior preferences. mechanics this does not mean dumping dozens of overlapping workflows or api tools on unguided users or language agents is harmless; absent clear taxonomy and priors, choice friction re-emerges sharply. choice-overload menu-architecture moderators decision-science">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Mechanics</span><span class="tag">Choice Overload</span><span class="tag">Menu Architecture</span></div>
+                </div>
+                <h3><a href="briefs/scheibehenne-2010-choice-overload.html">Bounded Choice Overload Across Experimental Conditions (Scheibehenne et al. 2010; Chernev et al. 2015)</a></h3>
+                <p class="brief-desc">Meta-analyses across 63 experimental conditions establish a near-zero mean choice-overload effect (d = 0.02), showing assortment paralysis occurs primarily when menus lack categorization and users lack prior preferences.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean dumping dozens of overlapping workflows or API tools on unguided users or language agents is harmless; absent clear taxonomy and priors, choice friction re-emerges sharply.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/scheibehenne-2010-choice-overload.html" class="card-btn" aria-label="Read Brief: Bounded Choice Overload Across Experimental Conditions (Scheibehenne et al. 2010; Chernev et al. 2015)">Read Brief</a>
+                    <a href="briefs/scheibehenne-2010-choice-overload.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Bounded Choice Overload Across Experimental Conditions (Scheibehenne et al. 2010; Chernev et al. 2015)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="topology" data-search="formal unhackability bounds and reward misspecification (skalse et al. 2022; pan, bhatia &amp; steinhardt 2022) formal theorems prove non-trivial proxy rewards are generically vulnerable to reward hacking, corroborated by controlled agent experiments showing higher capability often worsens proxy-true divergence. topology this does not mean automated evaluation or optimization should be abandoned; it means single-metric self-optimization without independent adversarial counter-checks is mathematically fragile. reward-hacking goodharts-law specification-gaming alignment">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Topology</span><span class="tag">Reward Hacking</span><span class="tag">Goodharts Law</span></div>
+                </div>
+                <h3><a href="briefs/skalse-2022-pan-2022-reward-hacking.html">Formal Unhackability Bounds and Reward Misspecification (Skalse et al. 2022; Pan, Bhatia &amp; Steinhardt 2022)</a></h3>
+                <p class="brief-desc">Formal theorems prove non-trivial proxy rewards are generically vulnerable to reward hacking, corroborated by controlled agent experiments showing higher capability often worsens proxy-true divergence.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean automated evaluation or optimization should be abandoned; it means single-metric self-optimization without independent adversarial counter-checks is mathematically fragile.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/skalse-2022-pan-2022-reward-hacking.html" class="card-btn" aria-label="Read Brief: Formal Unhackability Bounds and Reward Misspecification (Skalse et al. 2022; Pan, Bhatia &amp; Steinhardt 2022)">Read Brief</a>
+                    <a href="briefs/skalse-2022-pan-2022-reward-hacking.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Formal Unhackability Bounds and Reward Misspecification (Skalse et al. 2022; Pan, Bhatia &amp; Steinhardt 2022)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="stewardship" data-search="expert calibration and probabilistic forecasting tournaments (mellers et al. 2014; chang et al. 2016) multi-year geopolitical forecasting tournaments show brief probabilistic training, base-rate anchoring, and diverse team aggregation dramatically beat uncalibrated expert intuition. stewardship this does not mean domain expertise lacks value; deep subject knowledge paired with base-rate discipline outperforms ignorance, whereas dogmatic confidence uncoupled from scorekeeping fails. forecasting calibration expert-overconfidence brier-score">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Stewardship</span><span class="tag">Forecasting</span><span class="tag">Calibration</span></div>
+                </div>
+                <h3><a href="briefs/tetlock-2005-mellers-2015-forecasting.html">Expert Calibration and Probabilistic Forecasting Tournaments (Mellers et al. 2014; Chang et al. 2016)</a></h3>
+                <p class="brief-desc">Multi-year geopolitical forecasting tournaments show brief probabilistic training, base-rate anchoring, and diverse team aggregation dramatically beat uncalibrated expert intuition.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean domain expertise lacks value; deep subject knowledge paired with base-rate discipline outperforms ignorance, whereas dogmatic confidence uncoupled from scorekeeping fails.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/tetlock-2005-mellers-2015-forecasting.html" class="card-btn" aria-label="Read Brief: Expert Calibration and Probabilistic Forecasting Tournaments (Mellers et al. 2014; Chang et al. 2016)">Read Brief</a>
+                    <a href="briefs/tetlock-2005-mellers-2015-forecasting.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Expert Calibration and Probabilistic Forecasting Tournaments (Mellers et al. 2014; Chang et al. 2016)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="stewardship" data-search="normalization of deviance and high-reliability organizations (vaughan 1999; laporte &amp; consolini 1991) archival organizational sociology proves catastrophic failures routinely grow out of incremental technical boundary relaxations that organizations normalize under schedule pressure, countered by hro error vigilance. stewardship this does not mean organizations should freeze shipping at zero risk tolerance; it insists that every temporary rule waiver carries an explicit expiration gate and anomaly audit. normalization-of-deviance high-reliability safety challenger">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">High</span>
+                    <div class="tag-row"><span class="tag">Stewardship</span><span class="tag">Normalization Of Deviance</span><span class="tag">High Reliability</span></div>
+                </div>
+                <h3><a href="briefs/vaughan-1999-normalization-of-deviance.html">Normalization of Deviance and High-Reliability Organizations (Vaughan 1999; LaPorte &amp; Consolini 1991)</a></h3>
+                <p class="brief-desc">Archival organizational sociology proves catastrophic failures routinely grow out of incremental technical boundary relaxations that organizations normalize under schedule pressure, countered by HRO error vigilance.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean organizations should freeze shipping at zero risk tolerance; it insists that every temporary rule waiver carries an explicit expiration gate and anomaly audit.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/vaughan-1999-normalization-of-deviance.html" class="card-btn" aria-label="Read Brief: Normalization of Deviance and High-Reliability Organizations (Vaughan 1999; LaPorte &amp; Consolini 1991)">Read Brief</a>
+                    <a href="briefs/vaughan-1999-normalization-of-deviance.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Normalization of Deviance and High-Reliability Organizations (Vaughan 1999; LaPorte &amp; Consolini 1991)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+        <div class="brief-card-wrap" data-lens="mechanics" data-search="stochastic agent trajectory variance and cost-aware benchmarking (yao et al. 2024; kapoor et al. 2024) multi-trial tool-agent benchmarks suggest single-run accuracy hides severe multi-turn failure variance (pass^k decay) and inflated scaffolding costs. mechanics this does not mean language agents are useless in production; it means reliability engineering requires measuring tail consistency (`pass^k`), cost, and deterministic step guards rather than trusting one-shot averages. agent-reliability pass-at-k stochastic-variance benchmarks">
+            <article class="brief-card">
+                <div class="brief-card-top">
+                    <span class="grade-pill">Moderate</span>
+                    <div class="tag-row"><span class="tag">Mechanics</span><span class="tag">Agent Reliability</span><span class="tag">Pass At K</span></div>
+                </div>
+                <h3><a href="briefs/yao-2024-tau-bench-agent-reliability.html">Stochastic Agent Trajectory Variance and Cost-Aware Benchmarking (Yao et al. 2024; Kapoor et al. 2024)</a></h3>
+                <p class="brief-desc">Multi-trial tool-agent benchmarks suggest single-run accuracy hides severe multi-turn failure variance (pass^k decay) and inflated scaffolding costs.</p>
+                <details class="brief-boundary"><summary>What This Does Not Mean</summary><p>This does not mean language agents are useless in production; it means reliability engineering requires measuring tail consistency (<code>pass^k</code>), cost, and deterministic step guards rather than trusting one-shot averages.</p></details>
+                <div class="brief-actions">
+                    <a href="briefs/yao-2024-tau-bench-agent-reliability.html" class="card-btn" aria-label="Read Brief: Stochastic Agent Trajectory Variance and Cost-Aware Benchmarking (Yao et al. 2024; Kapoor et al. 2024)">Read Brief</a>
+                    <a href="briefs/yao-2024-tau-bench-agent-reliability.pdf" class="card-btn card-btn-pdf" download aria-label="Download 2-Page PDF: Stochastic Agent Trajectory Variance and Cost-Aware Benchmarking (Yao et al. 2024; Kapoor et al. 2024)">2-Page PDF</a>
+                </div>
+            </article>
+        </div>
+        
+            </div>
+            <p id="adaptive-briefs-empty" class="empty-state" hidden>No briefs match that filter. Clear the search box or reset the lens pill to show all 21 syntheses.</p>
+        </div>
+    </section>
+
+    <section id="method" class="content-section">
+        <div class="section-inner">
+            <h2 class="section-title">Three Lenses Braided Inside Every Chapter</h2>
+            <p class="section-intro">Each chapter weaves empirical foundations, human-and-agent system architecture, and human stewardship side by side without collapsing math into hype.</p>
+            <div class="method-stack"><details class="method-item" name="adaptive-lenses" open><summary>1. Mechanics — Empirical &amp; Formal Foundation</summary><p>Formal theorems, clinical checklists, econometric studies, queueing equations, and multi-trial AI trajectory reliability curves separating hard operational limits from management folklore.</p></details><details class="method-item" name="adaptive-lenses"><summary>2. Topology — Organizational &amp; Agentic System Wiring</summary><p>How choice defaults, review-queue capacity, modular API contracts, dual career ladders, and paired DORA metrics govern human teams and multi-agent AI harnesses alike.</p></details><details class="method-item" name="adaptive-lenses"><summary>3. Stewardship — Human Judgment, Dignity &amp; Control</summary><p>Where optimization curves hit hard ethical limits: psychological safety, human-in-the-loop escalation triggers, calibration against expert and model overconfidence, and stopping metric gaming.</p></details></div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>Realized Press · R. Torrealba · Primary-Source Verified Nonfiction · Zero Cookies · Zero Tracking</p>
+</footer>
+
+<script>
+(() => {
+    const input = document.getElementById("adaptive-brief-search");
+    const cards = Array.from(document.querySelectorAll("#adaptive-briefs-grid .brief-card-wrap"));
+    const chips = Array.from(document.querySelectorAll(".filter-chip"));
+    const statusEl = document.getElementById("adaptive-brief-count");
+    const emptyEl = document.getElementById("adaptive-briefs-empty");
+    let activeLens = "all";
+
+    function applyFilter() {
+        const q = (input ? input.value : "").trim().toLowerCase();
+        let visible = 0;
+        for (const card of cards) {
+            const lensOk = activeLens === "all" || card.dataset.lens === activeLens;
+            const qOk = !q || (card.dataset.search || "").includes(q);
+            const show = lensOk && qOk;
+            card.hidden = !show;
+            if (show) visible += 1;
+        }
+        if (emptyEl) emptyEl.hidden = visible > 0;
+        if (statusEl) statusEl.textContent = `Showing ${visible} of ${cards.length} verified briefs`;
+    }
+
+    if (input) input.addEventListener("input", applyFilter);
+    for (const chip of chips) {
+        chip.addEventListener("click", () => {
+            activeLens = chip.dataset.lens || "all";
+            for (const c of chips) {
+                const active = c === chip;
+                c.classList.toggle("is-active", active);
+                c.setAttribute("aria-pressed", active ? "true" : "false");
+            }
+            applyFilter();
+        });
+    }
+})();
+</script>
+</body>
+</html>

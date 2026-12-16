@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segmentación estadística del habla en la lactancia | El atlas de la crianza — Realized Press</title>
+    <meta name="description" content="Los bebés de ocho meses pueden utilizar probabilidades de transición en un breve flujo de habla artificial para distinguir unidades similares a palabras frente a secuencias entre límites de palabra; se trata de segmentación en laboratorio, no de prueba de que la estadística por sí sola explique el lenguaje natural.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Ir al contenido de la ficha</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Volver al portal de Realized Press</a><a href="index.html" class="nav-back">← Volver a las fichas de evidencia</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Ficha pública de evidencia · El atlas de la crianza</div>
+            <h1 id="main-heading" tabindex="-1">Segmentación estadística del habla en la lactancia</h1>
+            <p class="description">Los bebés de ocho meses pueden utilizar probabilidades de transición en un breve flujo de habla artificial para distinguir unidades similares a palabras frente a secuencias entre límites de palabra; se trata de segmentación en laboratorio, no de prueba de que la estadística por sí sola explique el lenguaje natural.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Síntesis verificada</span>
+                <span class="badge badge-grade">Certeza: Alta (hallazgo acotado) / Baja (transferencia)</span>
+                <span class="badge badge-domain">Lenguaje</span><span class="badge badge-domain">Aprendizaje</span>
+                <a href="infant-statistical-speech-segmentation.pdf" class="download-pill" download aria-label="Descargar PDF (2 páginas) — Segmentación estadística del habla en la lactancia">Descargar PDF (2 páginas)</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Anclas cuantitativas</h2>
+            <ul class="anchors-list"><li>Bebés de 8 meses en Saffran, Aslin &amp; Newport (1996) expuestos a un flujo continuo de habla sintética con probabilidades de transición</li><li>Tiempo de mirada preferencial significativamente mayor hacia pseudopalabras fronterizas novedosas que hacia palabras familiares (p &lt; 0,01, d ~ 0,60)</li><li>Extracción estadística rápida lograda tras solo 2 minutos de exposición auditiva continua sin pistas prosódicas ni pausas</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>Lo que sabemos (conclusión más acotada respaldada)</h2>
+            <p>El habla fluida no llega segmentada de antemano. En una demostración clásica de laboratorio, bebés de 8 meses expuestos durante dos minutos a un flujo continuo de habla artificial distinguieron después secuencias silábicas que habían funcionado como «palabras» dentro de ese flujo frente a secuencias que cruzaban los límites entre palabras. La probabilidad de transición era la única pista disponible.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Grado de certeza</h2>
+            <p><strong>Grado</strong>: Alto en que los bebés pueden computar este tipo de regularidad distribucional bajo condiciones controladas. <strong>Bajo</strong> en que dos minutos de sílabas sin sentido equivalgan al modo en que los niños descubren palabras en un hogar, o en que el aprendizaje estadístico constituya una teoría completa de la gramática.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Evidencia y evaluación causal</h2>
+            <p>En Saffran, Aslin &amp; Newport (1996), <em>Science</em>, bebés de 8 meses se familiarizaron con un flujo continuo de pseudopalabras trisílabas y luego se evaluó su preferencia entre palabras del flujo y secuencias fronterizas («part-words»). Aslin, Saffran &amp; Newport (1998), en <em>Psychological Science</em>, mantuvieron constante la frecuencia de las sílabas y aun así hallaron discriminación basada en la <em>probabilidad condicional</em>, lo que supone una replicación conceptual de la afirmación computacional, no un estudio del vocabulario en el hogar. El diseño manipula las propiedades estadísticas del estímulo y mide la segmentación inmediata; no asigna significado, referencia social ni vocabulario posterior.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Tamaño del efecto y persistencia</h2>
+            <p>El resultado consiste en una preferencia inmediata de mirada o escucha tras una exposición breve. Estos experimentos no establecen la transferencia a la lengua propia del niño, la durabilidad sin nueva exposición ni la contribución al vocabulario real.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Sesgo, heterogeneidad y confusión</h2>
+            <p>Atenuación genéticamente informada (GI): <strong>no aplicable</strong>. Lenguaje artificial, muestras clásicas pequeñas y atención en laboratorio. El aprendizaje de contingencias tratado en el Capítulo 6 corresponde a una afirmación distinta sobre relaciones entre acción y resultado.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>Lo que esto no significa (límites estrictos)</h2>
+            <p>No significa que el bebé ya conozca palabras en el sentido adulto, ni que los padres deban ofrecer un flujo de habla diseñado estadísticamente. Detectar una regularidad no equivale a conocer un significado.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Qué sigue siendo incierto</h2>
+            <p>Cómo interactúan las pistas estadísticas con la prosodia, la atención social y el vocabulario ya adquirido, así como el alcance de las diferencias individuales.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>Qué acción está razonablemente justificada</h2>
+            <p>La conversación cotidiana en un mundo compartido encaja con este hallazgo. Los programas informáticos de segmentación diseñados para bebés no se desprenden de esta evidencia.</p>
+        </section>
+        
+
+        
+        <section class="brief-section" aria-labelledby="related-heading">
+            <h2 id="related-heading">Fichas públicas relacionadas</h2>
+            <ul class="neighbors-list"><li><a href="infant-perceptual-narrowing.html" class="neighbor-link">Infant Perceptual Narrowing</a></li></ul>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Fuentes primarias verificadas e identificadores DOI</h2>
+            <p>- Saffran, Aslin &amp; Newport (1996), <em>Science</em> 274:1926–1928
+- Aslin, Saffran &amp; Newport (1998), <em>Psychological Science</em> 9:321–324</p>
+        </section>
+        
+        
+        <aside class="book-cta" aria-labelledby="book-cta-heading">
+            <h2 id="book-cta-heading">Explora el libro completo</h2>
+            <p>Cada ficha de esta colección fundamenta un capítulo completo de El atlas de la crianza, integrando ensayos primarios, auditorías de confusión genética y criterio práctico desde la concepción hasta los tres años.</p>
+            <div class="cta-row"><a href="https://www.amazon.es/dp/B0HV1S4FV8" class="cta-btn" target="_blank" rel="noopener noreferrer">Edición Kindle</a><a href="https://www.amazon.es/dp/B0HV2G59VD" class="cta-btn" target="_blank" rel="noopener noreferrer">Tapa blanda (6&quot;×9&quot;)</a><a href="https://www.amazon.es/dp/B0HV4VKVVL" class="cta-btn" target="_blank" rel="noopener noreferrer">Tapa dura</a></div>
+        </aside>
+        
+    </main>
+
+    <footer>
+        <p>Publicado por Realized Press · R. Torrealba · Fichas de investigación verificadas con fuentes primarias</p>
+    </footer>
+</div>
+</body>
+</html>

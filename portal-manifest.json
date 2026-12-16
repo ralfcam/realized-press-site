@@ -1,0 +1,89 @@
+{
+  "kdp_select_safe": true,
+  "max_allowed_excerpt_ratio": 0.05,
+  "generated_date": "2026-12-16",
+  "locales": {
+    "en": {
+      "brief_count": 9,
+      "compendium_pdf": "en/briefs/parenthood-atlas-en-evidence-briefs-compendium.pdf",
+      "excerpt_words": 702,
+      "total_book_words": 49282,
+      "excerpt_ratio": 0.0142,
+      "live_asins": [
+        "B0H3HFD6HX",
+        "B0HT4WCV1G",
+        "B0HV2KTHX6"
+      ]
+    },
+    "es": {
+      "brief_count": 9,
+      "compendium_pdf": "es/briefs/parenthood-atlas-es-evidence-briefs-compendium.pdf",
+      "excerpt_words": 747,
+      "total_book_words": 54633,
+      "excerpt_ratio": 0.0137,
+      "live_asins": [
+        "B0HV1S4FV8",
+        "B0HV2G59VD",
+        "B0HV4VKVVL"
+      ]
+    },
+    "fr": {
+      "brief_count": 9,
+      "compendium_pdf": "fr/briefs/parenthood-atlas-fr-evidence-briefs-compendium.pdf",
+      "excerpt_words": 692,
+      "total_book_words": 53609,
+      "excerpt_ratio": 0.0129,
+      "live_asins": [
+        "B0HTKF8MJ4",
+        "B0HV2PYN9H",
+        "B0HW4KBB7B"
+      ]
+    }
+  },
+  "architectures_of_memory": {
+    "brief_count": 5,
+    "brief_slugs": [
+      "bengio-1994-long-term-dependencies-gradient-descent",
+      "hochreiter-1997-constant-error-carousel",
+      "vaswani-2017-attention-is-all-you-need",
+      "liu-2024-lost-in-the-middle-long-context",
+      "cooper-2024-llm-unlearning-fragility"
+    ],
+    "compendium_pdf": "en/architectures-of-memory/briefs/architectures-of-memory-en-evidence-briefs-compendium.pdf",
+    "diagrams_count": 4,
+    "showcase_page": "en/architectures-of-memory/index.html"
+  },
+  "the_adaptive_system": {
+    "brief_count": 21,
+    "brief_slugs": [
+      "benson-2019-peter-principle-qje",
+      "campbell-1979-dora-paired-metrics",
+      "cemri-2025-multi-agent-llm-failures",
+      "clauset-2009-power-law-distributions",
+      "edmondson-1999-psychological-safety",
+      "flyvbjerg-2002-planning-fallacy",
+      "gignac-2020-dunning-kruger-artifact",
+      "haynes-2009-surgical-checklist",
+      "jachimowicz-2019-default-effects",
+      "kadavath-2022-sharma-2023-llm-calibration-sycophancy",
+      "kahneman-2021-grove-2000-decision-hygiene",
+      "kohavi-2013-thomke-2020-online-experimentation",
+      "little-1961-kingman-queueing-congestion",
+      "maccormack-2006-2012-mirroring-modularity",
+      "mitchell-1989-klein-2007-premortem",
+      "peng-2023-becker-2025-ai-dev-bottlenecks",
+      "scheibehenne-2010-choice-overload",
+      "skalse-2022-pan-2022-reward-hacking",
+      "tetlock-2005-mellers-2015-forecasting",
+      "vaughan-1999-normalization-of-deviance",
+      "yao-2024-tau-bench-agent-reliability"
+    ],
+    "compendium_pdf": "en/the-adaptive-system/briefs/the-adaptive-system-en-evidence-briefs-compendium.pdf",
+    "showcase_page": "en/the-adaptive-system/index.html"
+  },
+  "upcoming_slate_2027": [
+    "Architectures of Health",
+    "The Invisible Architecture",
+    "Constellations of Force: The Geometry of the Echo"
+  ]
+}

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goodhart/Campbell Metric Corruption and Paired Stability Guardrails (Campbell 1979/2011; Propper et al. 2010; Amaro et al. 2024) | The Adaptive System — Realized Press</title>
+    <meta name="description" content="Quasi-experimental hospital wait-time audits show strict single-threshold targets invite operational gaming without improving quality, supporting paired throughput-stability metrics.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Skip to brief content</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Back to Realized Press Portal</a><a href="index.html" class="nav-back">← Back to Evidence Briefs</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Public Evidence Brief · The Adaptive System</div>
+            <h1 id="main-heading" tabindex="-1">Goodhart/Campbell Metric Corruption and Paired Stability Guardrails (Campbell 1979/2011; Propper et al. 2010; Amaro et al. 2024)</h1>
+            <p class="description">Quasi-experimental hospital wait-time audits show strict single-threshold targets invite operational gaming without improving quality, supporting paired throughput-stability metrics.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Verified Synthesis</span>
+                <span class="badge badge-grade">Certainty: High</span>
+                <span class="badge badge-domain">Topology</span><span class="badge badge-domain">Measurement-Governance</span>
+                <a href="campbell-1979-dora-paired-metrics.pdf" class="download-pill" download aria-label="Download 2-Page PDF — Goodhart/Campbell Metric Corruption and Paired Stability Guardrails (Campbell 1979/2011; Propper et al. 2010; Amaro et al. 2024)">Download 2-Page PDF</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Quantitative Anchors</h2>
+            <ul class="anchors-list"><li>Propper et al. (2010, Journal of Public Economics) used Scotland as a counterfactual control to show England&#x27;s &#x27;targets and terror&#x27; wait-time penalties slashed patients waiting &gt;6 months by 6.9–9.1 percentage points yet induced tactical priority shifting rather than broad quality gains.</li><li>Amaro, Pereira &amp; Mira da Silva (2024, ACM Computing Surveys) synthesized DevOps KPI literature verifying paired balance between delivery speed (deployment frequency, lead time) and operational stability (change failure rate, MTTR).</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>What We Know (Narrowest Supported Conclusion)</h2>
+            <p>Quasi-experimental policy evaluations establish that tying high-stakes rewards or penalties to any single quantitative indicator distorts underlying work processes toward the measured threshold, requiring opposing counter-metrics to preserve systemic health.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>How Confident We Are</h2>
+            <p><strong>Grade</strong>: High. <code>campbell2011assessing</code>, <code>propper2010incentives</code> (difference-in-differences against Scotland), <code>gutacker2016waiting</code>, and <code>amaro2024devops</code> provide robust cross-institutional proof of threshold gaming and paired counter-metrics.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Evidence and Causal Assessment</h2>
+            <p>Whenever executives or automated evaluators elevate one speed or volume metric into a hard target, actors reshape work around the metric boundary rather than the true goal. Propper et al. (2010) and Gutacker et al. (2016) documented measurable clinical re-prioritization around waiting-time ceilings in England, mirroring software organizations that protect delivery quality by pairing speed with change failure rate (<code>amaro2024devops</code>).</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Effect Size and Persistence</h2>
+            <p>Strict hospital wait-time sanctions reduced long (&gt;6 month) waits by 6.9 to 9.1 percentage points relative to Scotland while shifting scheduling priority away from unpenalized queues, with gaming behaviors appearing quickly after sanctions start.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Bias, Heterogeneity, and Confounding</h2>
+            <p>Confounding: robust (&lt;20%). Cross-border UK institutional comparison provides clean counterfactual identification; exact gaming channels vary across public health, commercial sales, and engineering workflows.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>What This Does Not Mean (Strict Boundary Conditions)</h2>
+            <p>This does not mean organizations should discard quantitative metrics or rely solely on vague intuition; unmeasured processes drift silently while paired counter-metrics expose trade-offs clearly.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>What Remains Uncertain</h2>
+            <p>How teams update paired metric thresholds over multi-year horizons once organizations adapt around second-order counter-metrics remains an ongoing governance problem.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>What Action Is Reasonably Justified</h2>
+            <p>Never deploy a throughput, latency, or completion KPI without a hard stability, regression, or churn counter-metric audited by an independent check.</p>
+        </section>
+        
+
+        
+        <section class="brief-section" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related Public Briefs</h2>
+            <ul class="neighbors-list"><li><a href="skalse-2022-pan-2022-reward-hacking.html" class="neighbor-link">Skalse 2022 Pan 2022 Reward Hacking</a></li><li><a href="vaughan-1999-normalization-of-deviance.html" class="neighbor-link">Vaughan 1999 Normalization Of Deviance</a></li></ul>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Verified Primary Sources &amp; DOI Identifiers</h2>
+            <p>- <code>campbell2011assessing</code> — Campbell (1979/2011), <em>J. MultiDisciplinary Evaluation</em> 7(15):3–43 (<code>10.56645/jmde.v7i15.297</code>)
+- <code>propper2010incentives</code> — Propper et al. (2010), <em>J. Public Economics</em> 94(3-4):318–335 (<code>10.1016/j.jpubeco.2010.01.002</code>)
+- <code>gutacker2016waiting</code> — Gutacker, Siciliani &amp; Cookson (2016), <em>Social Science &amp; Medicine</em> 159:140–151 (<code>10.1016/j.socscimed.2016.05.007</code>)
+- <code>amaro2024devops</code> — Amaro, Pereira &amp; Mira da Silva (2024), <em>ACM Computing Surveys</em> 56(9):1–41 (<code>10.1145/3652508</code>)</p>
+        </section>
+        
+        
+    </main>
+
+    <footer>
+        <p>Published by Realized Press · R. Torrealba · Primary-Source Verified Research Briefs</p>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surgical Safety Checklists and Process Noise Reduction (Haynes et al. 2009; Bergs et al. 2014) | The Adaptive System — Realized Press</title>
+    <meta name="description" content="An eight-hospital clinical trial shows a 19-item oral safety checklist lowered major inpatient complications from 11.0% to 7.0% and mortality from 1.5% to 0.8%, bounded by systematic reviews showing compliance fidelity drives gains.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Skip to brief content</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Back to Realized Press Portal</a><a href="index.html" class="nav-back">← Back to Evidence Briefs</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Public Evidence Brief · The Adaptive System</div>
+            <h1 id="main-heading" tabindex="-1">Surgical Safety Checklists and Process Noise Reduction (Haynes et al. 2009; Bergs et al. 2014)</h1>
+            <p class="description">An eight-hospital clinical trial shows a 19-item oral safety checklist lowered major inpatient complications from 11.0% to 7.0% and mortality from 1.5% to 0.8%, bounded by systematic reviews showing compliance fidelity drives gains.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Verified Synthesis</span>
+                <span class="badge badge-grade">Certainty: High</span>
+                <span class="badge badge-domain">Mechanics</span><span class="badge badge-domain">Decision-Hygiene</span>
+                <a href="haynes-2009-surgical-checklist.pdf" class="download-pill" download aria-label="Download 2-Page PDF — Surgical Safety Checklists and Process Noise Reduction (Haynes et al. 2009; Bergs et al. 2014)">Download 2-Page PDF</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Quantitative Anchors</h2>
+            <ul class="anchors-list"><li>In Haynes et al. (2009, NEJM), introducing a 19-item oral safety checklist across 3,733 baseline and 3,955 intervention operations lowered major inpatient complications from 11.0% to 7.0% (P &lt; 0.001) and inpatient death from 1.5% to 0.8% (P = 0.003).</li><li>Systematic synthesis by Bergs et al. (2014, British Journal of Surgery) found substantial complication reductions where checklist adherence and team communication were genuinely high, while warning that uneven local compliance sharply attenuates gains.</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>What We Know (Narrowest Supported Conclusion)</h2>
+            <p>Clinical trials establish that structured safety pauses substantially reduce preventable complications and mortality across diverse hospital systems, provided the checklist activates team communication and verified compliance rather than becoming passive clipboard compliance.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>How Confident We Are</h2>
+            <p><strong>Grade</strong>: High. The eight-hospital prospective trial (<code>haynes2009surgical</code>, N = 7,688 patients) and subsequent systematic review (<code>bergs2014checklist</code>) consistently show meaningful safety gains, though magnitude depends heavily on implementation fidelity.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Evidence and Causal Assessment</h2>
+            <p>Haynes et al. (2009) measured surgical outcomes across eight cities spanning high- and low-income health systems before and after adopting the 19-item World Health Organization checklist. Bergs et al. (2014) synthesized subsequent hospital implementations and showed that compliance quality—not merely printing a form—separates transformative units from null sites.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Effect Size and Persistence</h2>
+            <p>Major inpatient complications dropped by roughly four percentage points (11.0% to 7.0%) and inpatient mortality nearly halved (1.5% to 0.8%) across the initial multi-site cohort, with durable gains conditioned on sustained adherence.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Bias, Heterogeneity, and Confounding</h2>
+            <p>Confounding: partially confounded (20–50%). Pre-post clinical designs cannot fully rule out Hawthorne observer effects or concurrent improvements in antibiotic timing and anesthesia monitoring; checklist benefits operate as a teamwork bundle rather than an isolated paper artifact.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>What This Does Not Mean (Strict Boundary Conditions)</h2>
+            <p>This does not mean dropping an uncalibrated form onto an overloaded human team or AI workflow automatically cuts errors without training, psychological safety, and enforceable verification hooks.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>What Remains Uncertain</h2>
+            <p>The minimum checklist length that preserves protective vigilance before checklist fatigue and tick-box desensitization erode real compliance remains context-dependent.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>What Action Is Reasonably Justified</h2>
+            <p>Standardize high-variance routine handoffs into brief, explicit verification pauses paired with team escalation norms rather than burying operators under rigid paperwork.</p>
+        </section>
+        
+
+        
+        <section class="brief-section" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related Public Briefs</h2>
+            <ul class="neighbors-list"><li><a href="kahneman-2021-grove-2000-decision-hygiene.html" class="neighbor-link">Kahneman 2021 Grove 2000 Decision Hygiene</a></li><li><a href="edmondson-1999-psychological-safety.html" class="neighbor-link">Edmondson 1999 Psychological Safety</a></li><li><a href="yao-2024-tau-bench-agent-reliability.html" class="neighbor-link">Yao 2024 Tau Bench Agent Reliability</a></li></ul>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Verified Primary Sources &amp; DOI Identifiers</h2>
+            <p>- <code>haynes2009surgical</code> — Haynes et al. (2009), <em>NEJM</em> 360(5):491–499 (<code>10.1056/NEJMsa0810119</code>)
+- <code>bergs2014checklist</code> — Bergs et al. (2014), <em>British Journal of Surgery</em> 101(3):150–158 (<code>10.1002/bjs.9381</code>)</p>
+        </section>
+        
+        
+    </main>
+
+    <footer>
+        <p>Published by Realized Press · R. Torrealba · Primary-Source Verified Research Briefs</p>
+    </footer>
+</div>
+</body>
+</html>

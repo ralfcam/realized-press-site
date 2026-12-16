@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imitación diferida tras una demora | El atlas de la crianza — Realized Press</title>
+    <meta name="description" content="Los bebés de catorce meses pueden reproducir acciones novedosas de varios pasos sobre objetos tras demoras de hasta una semana sin práctica motora previa; esto establece la existencia de memoria de evocación preverbal, no de imitación neonatal ni de un currículo acelerado de copia.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Ir al contenido de la ficha</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Volver al portal de Realized Press</a><a href="index.html" class="nav-back">← Volver a las fichas de evidencia</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Ficha pública de evidencia · El atlas de la crianza</div>
+            <h1 id="main-heading" tabindex="-1">Imitación diferida tras una demora</h1>
+            <p class="description">Los bebés de catorce meses pueden reproducir acciones novedosas de varios pasos sobre objetos tras demoras de hasta una semana sin práctica motora previa; esto establece la existencia de memoria de evocación preverbal, no de imitación neonatal ni de un currículo acelerado de copia.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Síntesis verificada</span>
+                <span class="badge badge-grade">Certeza: Alta (hallazgo acotado) / Baja (transferencia)</span>
+                <span class="badge badge-domain">Aprendizaje</span><span class="badge badge-domain">Memoria</span>
+                <a href="deferred-imitation.pdf" class="download-pill" download aria-label="Descargar PDF (2 páginas) — Imitación diferida tras una demora">Descargar PDF (2 páginas)</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Anclas cuantitativas</h2>
+            <ul class="anchors-list"><li>d de Cohen &gt; 0,80 para la reproducción de acciones objetivo tras una demora de 1 semana en bebés de 14 meses (paradigma de Meltzoff)</li><li>Recuerdo a las 24 horas demostrado en bebés de 9 meses en secuencias de acciones de varios pasos</li><li>Límite de especificidad contextual: alterar el fondo visual atenúa el recuerdo infantil</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>Lo que sabemos (conclusión más acotada respaldada)</h2>
+            <p>Los lactantes poseen la capacidad de codificar una secuencia de acciones observadas y recuperar esa representación para guiar su acción motora tras una demora temporal considerable, sin práctica motora intermedia. En experimentos controlados de laboratorio, los bebés de 14 meses que observan a un adulto ejecutar acciones novedosas con objetos desconocidos —como encender un panel luminoso apoyando la frente o manipular juguetes de varias piezas— reproducen esas acciones objetivo concretas tras una demora de entre 24 horas y una semana con una frecuencia significativamente mayor que los controles de línea base expuestos a los mismos objetos sin la demostración objetivo.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Grado de certeza</h2>
+            <p><strong>Grado</strong>: Alto en que la imitación diferida de acciones novedosas con objetos ocurre de forma fiable a los 14 meses tras demoras de 24 horas a una semana bajo condiciones experimentales controladas. <strong>Bajo</strong> en que este fenómeno respalde afirmaciones sobre una imitación neonatal innata (una literatura controvertida y no replicada), una retención ilimitada en el tiempo o la necesidad de ejercicios estructurados de copia para un desarrollo cognitivo normal.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Evidencia y evaluación causal</h2>
+            <p>Meltzoff (1988), en <em>Developmental Psychology</em>, realizó un experimento controlado aleatorizado con bebés de 14 meses evaluados tras una demora de una semana. Los bebés observaron a un adulto demostrar seis acciones novedosas con objetos (por ejemplo, iluminar una caja de luz al tocarla con la frente o ensamblar un juguete en forma de mancuerna). Tras una semana sin contacto físico con los objetos, los bebés del grupo experimental ejecutaron significativamente más conductas objetivo que los controles de línea base que habían tenido el mismo tiempo de exposición a los objetos pero sin demostraciones, lo que acredita una memoria declarativa preverbal a largo plazo. Barr, Dowden &amp; Hayne (1996), en <em>Infant Behavior and Development</em>, replicaron y ampliaron de manera independiente el calendario evolutivo de la imitación diferida en bebés de 6, 12, 18 y 24 meses a lo largo de tres experimentos. Con una demora de 24 horas, los niños de 12 a 24 meses imitaron con solidez secuencias de varios pasos con una marioneta sin práctica previa; los bebés de 6 meses mostraron imitación diferida cuando recibieron el doble de exposiciones a la demostración, estableciendo así la imitación diferida como un método fiable para evaluar la maduración de la memoria declarativa. La identificación causal es experimental: comparar la presentación con demostración frente a la condición control aísla el recuerdo de la acción observada respecto de la manipulación exploratoria espontánea.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Tamaño del efecto y persistencia</h2>
+            <p>En ensayos controlados, el tamaño del efecto para la reproducción de acciones objetivo tras una demostración frente a la exposición de control es grande (<em>d</em> de Cohen &gt; 0,80). Sin embargo, la representación depende del contexto: modificar los rasgos visuales del entorno de prueba o cambiar las pistas del juguete atenúa de forma significativa la recuperación en los bebés más pequeños. El rendimiento mide un recuerdo episódico concreto, no un «cociente de imitación» general y duradero.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Sesgo, heterogeneidad y confusión</h2>
+            <p>Atenuación genéticamente informada (GI): <strong>no aplicable</strong> (se trata de un paradigma experimental de modelado operante y demora de evocación en laboratorio, no de una asociación fenotípica observacional en población). La competencia motora, la atención del bebé durante la demostración y la cautela ante desconocidos en el laboratorio introducen varianza de medición intrasujeto. No imitar durante la sesión de prueba puede reflejar un obstáculo pasajero en la ejecución (reticencia a tocar objetos desconocidos) más que un fallo de la memoria subyacente.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>Lo que esto no significa (límites estrictos)</h2>
+            <p>No significa que los recién nacidos posean una imitación innata y especular de gestos faciales adultos como un hecho establecido. No significa que los niños pequeños copien cada gesto que ven ni que carezcan de iniciativa propia. Tampoco justifica programas comerciales que insten a los padres a adiestrar a los bebés con rutinas estructuradas de imitación.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>Qué sigue siendo incierto</h2>
+            <p>Con qué rapidez evoluciona la imitación diferida desde una memoria episódica estrictamente dependiente de las pistas hasta un aprendizaje observacional flexible y generalizado, así como las condiciones límite bajo las cuales los niños transfieren las demostraciones a contextos físicos novedosos.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>Qué acción está razonablemente justificada</h2>
+            <p>Quienes cuidan a niños pequeños pueden esperar que observen, recuerden e intenten recrear con naturalidad acciones adultas dentro de las rutinas cotidianas. Ofrecer oportunidades seguras para explorar objetos y utensilios domésticos resulta valioso, mientras que los ejercicios formales de imitación y la preocupación cuando el niño no copia una demostración son innecesarios.</p>
+        </section>
+        
+
+        
+        <section class="brief-section" aria-labelledby="related-heading">
+            <h2 id="related-heading">Fichas públicas relacionadas</h2>
+            <ul class="neighbors-list"><li><a href="infant-contingency-learning.html" class="neighbor-link">Infant Contingency Learning</a></li></ul>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Fuentes primarias verificadas e identificadores DOI</h2>
+            <p>- Meltzoff (1988), <em>Developmental Psychology</em> (DOI: <a href="https://doi.org/10.1037/0012-1649.24.4.470">10.1037/0012-1649.24.4.470</a>)
+- Barr, Dowden &amp; Hayne (1996), <em>Infant Behavior and Development</em> (DOI: <a href="https://doi.org/10.1016/s0163-6383(96">10.1016/s0163-6383(96)90015-6</a>90015-6))</p>
+        </section>
+        
+        
+        <aside class="book-cta" aria-labelledby="book-cta-heading">
+            <h2 id="book-cta-heading">Explora el libro completo</h2>
+            <p>Cada ficha de esta colección fundamenta un capítulo completo de El atlas de la crianza, integrando ensayos primarios, auditorías de confusión genética y criterio práctico desde la concepción hasta los tres años.</p>
+            <div class="cta-row"><a href="https://www.amazon.es/dp/B0HV1S4FV8" class="cta-btn" target="_blank" rel="noopener noreferrer">Edición Kindle</a><a href="https://www.amazon.es/dp/B0HV2G59VD" class="cta-btn" target="_blank" rel="noopener noreferrer">Tapa blanda (6&quot;×9&quot;)</a><a href="https://www.amazon.es/dp/B0HV4VKVVL" class="cta-btn" target="_blank" rel="noopener noreferrer">Tapa dura</a></div>
+        </aside>
+        
+    </main>
+
+    <footer>
+        <p>Publicado por Realized Press · R. Torrealba · Fichas de investigación verificadas con fuentes primarias</p>
+    </footer>
+</div>
+</body>
+</html>
