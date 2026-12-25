@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Speedups vs. Real-Repository AI Developer Bottlenecks (Peng et al. 2023; Becker et al. 2025) | The Adaptive System — Realized Press</title>
+    <meta name="description" content="Randomized trials show AI coding assistants accelerated isolated greenfield tasks by 55.8% yet slowed experienced open-source maintainers by 19% on mature repositories due to review, context, and verification overhead.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Skip to brief content</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Back to Realized Press Portal</a><a href="index.html" class="nav-back">← Back to Evidence Briefs</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Public Evidence Brief · The Adaptive System</div>
+            <h1 id="main-heading" tabindex="-1">Lab Speedups vs. Real-Repository AI Developer Bottlenecks (Peng et al. 2023; Becker et al. 2025)</h1>
+            <p class="description">Randomized trials show AI coding assistants accelerated isolated greenfield tasks by 55.8% yet slowed experienced open-source maintainers by 19% on mature repositories due to review, context, and verification overhead.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Verified Synthesis</span>
+                <span class="badge badge-grade">Certainty: Moderate</span>
+                <span class="badge badge-domain">Stewardship</span><span class="badge badge-domain">Agentic-Ai</span>
+                <a href="peng-2023-becker-2025-ai-dev-bottlenecks.pdf" class="download-pill" download aria-label="Download 2-Page PDF — Lab Speedups vs. Real-Repository AI Developer Bottlenecks (Peng et al. 2023; Becker et al. 2025)">Download 2-Page PDF</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Quantitative Anchors</h2>
+            <ul class="anchors-list"><li>In Peng et al. (2023, arXiv:2302.06590), recruited developers given GitHub Copilot completed a bounded greenfield HTTP server task 55.8% faster than the randomized control group.</li><li>In Becker et al. (2025, METR RCT, arXiv:2507.09089), 16 experienced open-source maintainers completing 246 tasks on mature repositories where they averaged 5 years of prior experience took 19% longer when AI tools were randomized on—despite expecting a ~24% speedup before and believing ~20% speedup afterward.</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>What We Know (Narrowest Supported Conclusion)</h2>
+            <p>Contrasting randomized developer trials suggest that AI coding speedups in isolated greenfield tasks attenuate—or even invert into net delays—when experienced engineers work inside large, legacy-constrained codebases where verification and context review dominate.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>How Confident We Are</h2>
+            <p><strong>Grade</strong>: Moderate. Both <code>peng2023copilot</code> and <code>becker2025measuring</code> use randomized task or participant assignment, though sample sizes (<code>N = 16</code> maintainers in Becker 2025), codebase maturity, and early-2025 tool capabilities bound external generalization.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Evidence and Causal Assessment</h2>
+            <p>Greenfield exercises isolate raw syntax generation, making AI drafting look unambiguously transformative. When maintainers work on mature repositories rich with undocumented Chesterton&#x27;s Fences, prompting, waiting, reviewing, and fixing subtle contextual misses shifts human work onto a congested verification bottleneck—and notably, developers misperceived a +20% speedup while actually running 19% slower.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Effect Size and Persistence</h2>
+            <p>Treatment effects swung from -55.8% task completion time on bounded greenfield boilerplate (<code>peng2023copilot</code>) to +19% completion time on mature maintenance tasks (<code>becker2025measuring</code>), highlighting strong heterogeneity by task complexity and context familiarity.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Bias, Heterogeneity, and Confounding</h2>
+            <p>Confounding: partially confounded (20–50%). Rapid tool evolution, maintainer learning curves on new editors, and selection into high-familiarity open-source repositories limit direct extrapolation across every enterprise environment.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>What This Does Not Mean (Strict Boundary Conditions)</h2>
+            <p>This does not mean AI coding assistants fail to save time on unfamiliar syntax, scaffolding, or greenfield utilities; it prohibits assuming local generation speed equals net end-to-end engineering throughput without auditing review bottlenecks.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>What Remains Uncertain</h2>
+            <p>How autonomous test-and-sandbox feedback loops combined with better repo-level context engineering shift net mature-codebase velocity over multi-quarter longitudinal studies remains open.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>What Action Is Reasonably Justified</h2>
+            <p>Measure actual end-to-end cycle time (including human review, test failures, and rework) rather than developer perception or lines generated, and pair AI generation with fast deterministic verification gates.</p>
+        </section>
+        
+
+        
+        <section class="brief-section" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related Public Briefs</h2>
+            <ul class="neighbors-list"><li><a href="little-1961-kingman-queueing-congestion.html" class="neighbor-link">Little 1961 Kingman Queueing Congestion</a></li><li><a href="benson-2019-peter-principle-qje.html" class="neighbor-link">Benson 2019 Peter Principle Qje</a></li><li><a href="yao-2024-tau-bench-agent-reliability.html" class="neighbor-link">Yao 2024 Tau Bench Agent Reliability</a></li></ul>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Verified Primary Sources &amp; DOI Identifiers</h2>
+            <p>- <code>peng2023copilot</code> — Peng et al. (2023), <em>arXiv:2302.06590</em>
+- <code>becker2025measuring</code> — Becker et al. (2025), <em>arXiv:2507.09089</em></p>
+        </section>
+        
+        
+    </main>
+
+    <footer>
+        <p>Published by Realized Press · R. Torrealba · Primary-Source Verified Research Briefs</p>
+    </footer>
+</div>
+</body>
+</html>

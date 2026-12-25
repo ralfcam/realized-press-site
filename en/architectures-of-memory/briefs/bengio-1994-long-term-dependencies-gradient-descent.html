@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dilemma of Long-Term Dependencies in Gradient Descent (Bengio et al. 1994) | The Architectures of Memory — Realized Press</title>
+    <meta name="description" content="Yoshua Bengio, Patrice Simard, and Paolo Frasconi proved that in recurrent neural networks, the mathematical conditions required to robustly store information against noise force error gradients to decay exponentially over time.">
+    <style>
+        :root {
+            --slate: #111827;
+            --slate-soft: #1f2937;
+            --gold: #d97706;
+            --gold-deep: #b45309;
+            --ivory: #fafaf9;
+            --bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+            --success: #166534;
+            --success-bg: #f0fdf4;
+            --danger: #991b1b;
+            --danger-bg: #fef2f2;
+            --info: #1e3a8a;
+            --info-bg: #eff6ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--ivory);
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .skip-link:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: var(--slate);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            border-radius: 6px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px -12px rgba(17, 24, 39, 0.12);
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .nav-back {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 600;
+            min-block-size: 36px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .nav-back:hover { color: var(--gold-deep); text-decoration: underline; }
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+        header {
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
+        }
+        .series-label {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-deep);
+            margin-bottom: 0.45rem;
+        }
+        h1 {
+            font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.15rem);
+            line-height: 1.22;
+            color: var(--slate);
+            margin: 0.2rem 0 0.7rem;
+        }
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 0 0 1.2rem;
+        }
+        .badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .badge-status { background: #fef3c7; color: #92400e; }
+        .badge-grade { background: #dcfce7; color: #166534; }
+        .badge-domain { background: #f3f4f6; color: #374151; }
+        .download-pill {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--slate);
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-block-size: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .download-pill:hover { background: var(--gold-deep); }
+        .anchors-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--slate);
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .anchors-title {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate);
+            margin: 0 0 0.5rem;
+            border: none;
+            padding: 0;
+        }
+        .anchors-list {
+            margin: 0;
+            padding-left: 1.2rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.875rem;
+            color: var(--slate-soft);
+        }
+        .anchors-list li { margin-bottom: 0.35rem; }
+        .callout {
+            border-radius: 6px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .callout-know { background: var(--success-bg); border-color: var(--success); }
+        .callout-wtdm { background: var(--danger-bg); border-color: var(--danger); }
+        .callout-action { background: var(--info-bg); border-color: var(--info); }
+        .callout h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0 0 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            padding: 0;
+        }
+        .callout-know h2 { color: var(--success); }
+        .callout-wtdm h2 { color: var(--danger); }
+        .callout-action h2 { color: var(--info); }
+        .callout p { margin: 0; font-size: 0.96rem; }
+        .brief-section { margin: 1.75rem 0; }
+        .brief-section h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+        .brief-section p { font-size: 0.98rem; margin: 0 0 0.8rem; }
+        .neighbors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .neighbor-link {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: #f3f4f6;
+            color: var(--slate);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .neighbor-link:hover { background: #fef3c7; color: #92400e; }
+        .book-cta {
+            margin-top: 2.25rem;
+            padding: 1.4rem 1.5rem;
+            background: var(--slate);
+            color: #f9fafb;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+        }
+        .book-cta h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 0.45rem;
+            color: #fbbf24;
+        }
+        .book-cta p {
+            font-size: 0.92rem;
+            color: #e5e7eb;
+            margin: 0 0 1rem;
+        }
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 42px;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .cta-btn:hover { background: #f59e0b; }
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link">Skip to brief content</a>
+<div class="container">
+    <nav class="top-nav" aria-label="Brief navigation">
+        <a href="../index.html" class="nav-back">← Back to Realized Press Portal</a><a href="index.html" class="nav-back">← Back to Evidence Briefs</a>
+    </nav>
+    <main>
+        <header>
+            <div class="series-label">Realized Press · Public Evidence Brief · The Architectures of Memory</div>
+            <h1 id="main-heading" tabindex="-1">The Dilemma of Long-Term Dependencies in Gradient Descent (Bengio et al. 1994)</h1>
+            <p class="description">Yoshua Bengio, Patrice Simard, and Paolo Frasconi proved that in recurrent neural networks, the mathematical conditions required to robustly store information against noise force error gradients to decay exponentially over time.</p>
+            <div class="badges-bar">
+                <span class="badge badge-status">Verified Synthesis</span>
+                <span class="badge badge-grade">Certainty: High</span>
+                <span class="badge badge-domain">Technical</span><span class="badge badge-domain">Organizational</span><span class="badge badge-domain">Philosophical</span>
+                <a href="bengio-1994-long-term-dependencies-gradient-descent.pdf" class="download-pill" download aria-label="Download 2-Page PDF — The Dilemma of Long-Term Dependencies in Gradient Descent (Bengio et al. 1994)">Download 2-Page PDF</a>
+            </div>
+        </header>
+
+        
+        <section class="anchors-box" aria-labelledby="anchors-heading">
+            <h2 id="anchors-heading" class="anchors-title">Quantitative Anchors</h2>
+            <ul class="anchors-list"><li>trade-off between robust information latching and gradient descent trainability</li><li>spectral radius of recurrent Jacobian strictly bounded by unity</li><li>hyperbolic attractor basins inducing zero gradient transmission</li></ul>
+        </section>
+        
+
+        
+        <section class="callout callout-know">
+            <h2>What We Know (Narrowest Supported Conclusion)</h2>
+            <p>Yoshua Bengio, Patrice Simard, and Paolo Frasconi (1994) proved that standard gradient descent encounters a fundamental mathematical trade-off when attempting to train recurrent neural networks (RNNs) on tasks with long-term dependencies. For a recurrent dynamical system to store discrete informational bits reliably over extended temporal durations in the presence of continuous input noise, the network must develop hyperbolic attractors. However, the exact mathematical condition required for attractor stability—namely, that the eigenvalues of the state Jacobian remain strictly within the unit circle (|λᵢ| &lt; 1)—forces the backpropagated error gradient ∂ Cₜ / ∂ a_\tau to decay exponentially as the temporal gap t - \tau increases.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>How Confident We Are</h2>
+            <p><strong>Grade</strong>: High Published in <em>IEEE Transactions on Neural Networks</em> and cited over 7,000 times, this result is universally accepted as the definitive theoretical formulation of the vanishing gradient bottleneck in sequence optimization, independently confirming and mathematically expanding the findings of Sepp Hochreiter&#x27;s 1991 thesis.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Evidence and Causal Assessment</h2>
+            <p>Bengio and colleagues utilized discrete-time dynamical system theory to examine the spectral properties of recurrent Jacobians. They proved that if a system exhibits robust latching behavior (where small perturbations do not dislodge the memory state), the recurrent map contracts state variations along the attractor&#x27;s basin. Under the chain rule of backpropagation through time (BPTT): <div class="formula-block"><p><em>\frac{∂ hₜ}{∂ h_\tau} = ∏_{k=\tau+1}^{t} \frac{∂ hₖ}{∂ h_{k-1}} = ∏_{k=\tau+1}^{t} W^T \operatorname{diag}(f&amp;#x27;(aₖ))</em></p></div> Because standard activation derivatives such as sigmoid or hyperbolic tangent are bounded by 0.25 or 1.0, the product of contracting matrices attenuates the error signal geometrically by a factor proportional to |λ_{max}|^{t - \tau}. When temporal lags exceed 10 to 20 steps, the gradient becomes smaller than numerical floating-point noise or is overwhelmed by instantaneous, short-term gradient components.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Effect Size and Persistence</h2>
+            <p>The vanishing effect is exponential. Across a temporal gap of T = 50 steps, standard RNN gradients routinely drop by factors exceeding 10⁻¹⁵. In controlled synthetic latch tests, gradient descent failed to discover temporal dependencies when gap lengths exceeded 10 time steps, regardless of learning rate adjustments.</p>
+        </section>
+        
+        
+        <section class="brief-section">
+            <h2>Bias, Heterogeneity, and Confounding</h2>
+            <p>Classified as <code>n/a</code> (formal mathematical proof and verified synthetic benchmarks). The theorem specifically bounds gradient-based optimization using first-order gradient descent; it does not preclude alternative search methods (such as genetic algorithms or simulated annealing), though those suffer from alternative exponential search volume bottlenecks.</p>
+        </section>
+        
+
+        
+        <section class="callout callout-wtdm">
+            <h2>What This Does Not Mean (Strict Boundary Conditions)</h2>
+            <p>Bengio et al. did not prove that recurrent networks cannot represent long sequences; they proved that gradient descent cannot <em>learn</em> such representations from random initializations when training signals must traverse long unrolled sequences of contracting Jacobians.</p>
+        </section>
+        
+
+        
+        <section class="brief-section">
+            <h2>What Remains Uncertain</h2>
+            <p>The proof establishes that un-gated first-order gradient descent cannot discover long dependencies, but does not bound systems with dedicated constant-error pathways (LSTM/GRU) or non-local attention graphs (Transformers).</p>
+        </section>
+        
+
+        
+        <section class="callout callout-action">
+            <h2>What Action Is Reasonably Justified</h2>
+            <p>Machine learning practitioners must not employ un-gated recurrent architectures for sequence learning spanning beyond 10–15 steps; architectures must incorporate linear shortcut connections, additive error carousels, or multi-head attention to preserve gradient flow.</p>
+        </section>
+        
+
+        
+        
+        <section class="brief-section">
+            <h2>Verified Primary Sources &amp; DOI Identifiers</h2>
+            <p>- Bengio, Y., Simard, P., &amp; Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. <em>IEEE Transactions on Neural Networks</em>, 5(2), 157–166. https://doi.org/10.1109/72.279181
+- Hochreiter, S. (1991). <em>Untersuchungen zu dynamischen neuronalen Netzen</em>. Diploma thesis, Institut für Informatik, Technische Universität München. https://www.bioinf.jku.at/publications/older/ch7.pdf</p>
+        </section>
+        
+        
+    </main>
+
+    <footer>
+        <p>Published by Realized Press · R. Torrealba · Primary-Source Verified Research Briefs</p>
+    </footer>
+</div>
+</body>
+</html>
