@@ -825,7 +825,7 @@
                 </ul>
                 <div class="hero-actions">
                     <a href="en/briefs/parenthood-atlas-en-evidence-briefs-compendium.pdf" class="btn-gold" download>Free 9-Brief Compendium PDF</a>
-                    <button type="button" id="open-sample-btn" class="btn-outline">Read Chapter 1 Sample</button>
+                    <a class="btn-outline" href="https://read.amazon.com/sample/B0H3HFD6HX?clientId=share" target="_blank" rel="noopener noreferrer">Read a free sample on Amazon</a>
                 </div>
             </div>
             <div class="hero-cover-wrap">
@@ -1147,25 +1147,6 @@
     </section>
 </main>
 
-<dialog id="sample-dialog" closedby="any" aria-labelledby="sample-dialog-title">
-    <div class="dialog-head">
-        <div>
-            <p class="dialog-eyebrow">Opening Excerpt (&lt;2% of Full Manuscript)</p>
-            <h1 id="sample-dialog-title">Chapter 1: Before the Child Is Born</h1>
-        </div>
-        <form method="dialog">
-            <button type="submit" class="dialog-close" autofocus>Close sample</button>
-        </form>
-    </div>
-    <div class="dialog-body">
-        <p>You are standing at the kitchen counter late at night, phone glowing in one hand, an empty mug cooling beside the sink.</p><p>On the screen sits a checklist for &quot;getting ready to conceive.&quot; It asks you to quit coffee overnight, swallow six glossy pills before breakfast, trade your running shoes for gentle stretching, and scrub every trace of stress from your calendar for ninety days. By the bottom of the page, ordinary life already looks like a mistake. You have not even taken a pregnancy test, yet the guilt ledger has already opened.</p><p>Pause right there, and take a breath. Before we weigh a single study on preconception fitness, nutrition, or partner habits, one plain truth belongs at the front door. Roughly half of all pregnancies begin without a ninety-day countdown, a special meal plan, or a clinic checklist. Human biology built wide safety rails for ordinary, unplanned beginnings.</p><p>Preparing before conception is not a moral test, and it never locks in a child&#x27;s fate. Think of it like checking the roof and stocking the pantry before winter arrives. A house does not fall down if snow comes early. Still, if you have a few months ahead, a few low-cost habits help. They make pregnancy safer for your body, steadier for your mood, and calmer for your partner.</p><p>Our job in this opening chapter is to separate those few high-value habits from pricey wellness noise. Chapter 1 takes up what happens right around conception—parental age, folic acid&#x27;s twenty-eight-day window, and how the placenta shields a baby from daily worry. Here, we step one quarter earlier and ask a calmer question. What helps before pregnancy starts, and what carries forward once a baby arrives?</p><p>The online &quot;trying to conceive&quot; market runs on one simple trick. It takes real clinic findings from early pregnancy and stretches them into an endless list of paid upgrades.</p><p>A real clinic finding on iron stores gets sold as a hundred-dollar monthly &quot;fertility bundle.&quot; A modest study on blood sugar turns into a harsh diet that bans half the grocery aisle. Soon, a couple who simply wants to start a family feels buried under rules no real home can keep.</p><p>Large reviews in <em>The Lancet</em> pull the picture back into clear focus.[^ch00-lancet-preconception] Before conception, eggs, sperm, and the adult bodies carrying them respond to health already in the room. Blood sugar, iron stores, tobacco smoke, heavy drinking, vaccines, and daily stamina all enter pregnancy on day one. Waiting until week eight to check those basics misses a quiet head start.</p><p>Yet biology also draws firm lines around what prep can—and cannot—do. Across whole towns and countries, steady movement, treated anemia, smoke-free homes, and controlled diabetes cut real health risks. Inside any one home, though, a child&#x27;s later mind and character owe far more to shared family genes and years of warm care than to pre-pregnancy smoothies.</p><p>That balance sets the tone for the rest of this chapter. Keep the actions that protect your body and ease conception. Drop the rituals sold to make you anxious.</p><p>Nowhere has the science of preparing for pregnancy flipped more completely than on physical movement.</p><p>For much of the twentieth century, medical advice treated an expectant body like blown glass. Women hoping to conceive—and women newly pregnant—were warned to step away from brisk workouts, heavy lifting, and racing heartbeats. Textbook rules capped maternal heart rates at 140 beats per minute and prescribed weeks of bed rest for routine discomforts.</p><p>That old rule rested on a tidy fear. Doctors worried that working muscles might pull blood and oxygen away from a developing embryo, raise body heat too high, or jostle a fragile pregnancy into early loss. Even well-meaning relatives echoed the script: sit still, put your feet up, and wait quietly for nine months.</p><p>When researchers tested that warning in randomized trials, the old view broke apart. In 2018, Margie Davenport and a global guideline team pooled dozens of exercise trials in the <em>British Journal of Sports Medicine</em>.[^ch00-exercise-cardiometabolic] In healthy pregnancies, exercise-only trials <strong>showed</strong> a 38 percent drop in gestational diabetes across 6,934 women. High blood pressure in pregnancy fell by 39 percent across 5,316 women, and preeclampsia dropped by 41 percent across 3,322 women.</p>
-    </div>
-    <div class="dialog-foot">
-        <span>Continue reading all 16 chapters and 162 co-located notes in the complete edition on Amazon.</span>
-        <div class="buy-row"><a href="https://www.amazon.com/dp/B0H3HFD6HX" class="buy-btn" target="_blank" rel="noopener noreferrer" aria-label="Kindle eBook ($7.99) — Parenthood: The Atlas on Amazon"><span class="buy-fmt">Kindle eBook</span><span class="buy-price">$7.99</span><span class="visually-hidden">ASIN B0H3HFD6HX</span></a><a href="https://www.amazon.com/dp/B0HT4WCV1G" class="buy-btn buy-btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Paperback (6&quot;×9&quot;) ($14.99) — Parenthood: The Atlas on Amazon"><span class="buy-fmt">Paperback (6&quot;×9&quot;)</span><span class="buy-price">$14.99</span><span class="visually-hidden">ASIN B0HT4WCV1G</span></a></div>
-    </div>
-</dialog>
-
 <footer class="site-footer">
     <p>Realized Press · R. Torrealba · Evidence-Calibrated Nonfiction · Built with Agentic Systems</p>
     <p class="footer-contact">Author Contact: <a href="mailto:joser.campost+amazon@gmail.com">joser.campost+amazon@gmail.com</a></p>
@@ -1173,24 +1154,7 @@
 
 <script>
 (() => {
-    // 1. Native <dialog> modal opener + Safari light-dismiss fallback when closedBy is absent
-    const dialog = document.getElementById("sample-dialog");
-    const openBtn = document.getElementById("open-sample-btn");
-    if (dialog && openBtn) {
-        openBtn.addEventListener("click", () => dialog.showModal());
-        dialog.addEventListener("close", () => { dialog.returnValue = ""; });
-        if (!("closedBy" in HTMLDialogElement.prototype)) {
-            const isOutside = (e) => {
-                const r = dialog.getBoundingClientRect();
-                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-            };
-            let pressedOutside = false;
-            dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e); });
-            dialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOutside(e)) dialog.close(); });
-        }
-    }
-
-    // 2. Interactive Evidence Briefs search + domain filter with polite live region
+    // Interactive Evidence Briefs search + domain filter with polite live region
     const input = document.getElementById("brief-search");
     const cards = Array.from(document.querySelectorAll(".brief-card-wrap"));
     const chips = Array.from(document.querySelectorAll(".filter-chip"));
